@@ -7,17 +7,29 @@ using System.Threading.Tasks;
 public class RNGUtils
 {
     Random rnd = new Random();
+    ColorPal cp = new ColorPal();
 
     int diceMax = 7, diceMin = 1;
+
+    public int getDiceMax() => diceMax;
+    public int getDiceMin() => diceMin;
     public int rollDice()
     {
-        Console.ForegroundColor = ConsoleColor.Blue;
         int rolledNumber = rnd.Next(diceMin, diceMax);
         playRollingSequence();
-        Console.Write($"\n****************\n Rolled a {rolledNumber}\n**************** \n");
-        Console.ForegroundColor = ConsoleColor.White;
+        cp.WriteBlue($"\n****************\n Rolled a {rolledNumber}\n**************** \n");
 
         return rolledNumber;
+    }
+
+    public int rollTwoDice()
+    {
+        int rolledFirst = rnd.Next(diceMin, diceMax);
+        int rolledSecond = rnd.Next(diceMin, diceMax);
+        playRollingSequence();
+        cp.WriteBlue($"\n****************\n Rolled a {rolledFirst} and a {rolledSecond}\n**************** \n");
+
+        return rolledFirst + rolledSecond;
     }
 
     void playRollingSequence()

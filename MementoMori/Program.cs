@@ -8,38 +8,58 @@
             RNGUtils dice = new RNGUtils();
             Console.WriteLine("Welcome to a wild adventure!!");
 
-            Console.WriteLine("\n\nWhat's your character called?");
-            string? playerName = null;
+            Menus menus = new Menus();
 
-            while (playerName == null)
-            {
-                Console.Write("\nEnter name: ");
-                playerName = Console.ReadLine();
-                if (playerName == null)
-                {
-                    Console.WriteLine("Invalid Name, try again.");
-                }
-            }
+            int choice = menus.viewAndRead(MenuType.Contingencies);
 
-            Player player = new Player(playerName);
+            Console.WriteLine($"You picked {choice}");
+
+            //Console.WriteLine("\n\nWhat's your character called?");
+            //string? playerName = null;
+
+            //while (playerName == null)
+            //{
+            //    Console.Write("\nEnter name: ");
+            //    playerName = Console.ReadLine();
+            //    if (playerName == null)
+            //    {
+            //        Console.WriteLine("Invalid Name, try again.");
+            //    }
+            //}
+
+            //Player player = new Player(playerName);
 
 
-            Console.WriteLine($"Here are your stats: {player.getPlayerStats()}");
+            //Console.WriteLine($"Here are your stats: {player.getPlayerStats()}");
 
 
-            Console.WriteLine("\n\nRoll 6 to win");
-            while (!didWin)
-            {
-                Console.WriteLine("Press a key to Roll");
-                Console.ReadKey();
-                int roll = dice.rollDice();
-                if (roll == 6)
-                {
-                    didWin = true;
-                }
-            }
+            //Console.WriteLine("\n\nRoll 6 to win");
+            //while (!didWin)
+            //{
+            //    Console.WriteLine("Press a key to Roll");
+            //    Console.ReadKey();
+            //    int roll = dice.rollDice();
+            //    if (roll == 6)
+            //    {
+            //        didWin = true;
+            //    }
+            //}
 
-            Console.WriteLine("You Won!!!");
+            //Console.WriteLine("You Won!!!");
         }
     }
+
+    /*
+ __| |____________________________________________| |__
+(__   ____________________________________________   __)
+   | |                                            | |
+   | |                                            | |
+   | |                                            | |
+   | |                                            | |
+   | |                                            | |
+   | |                                            | |
+ __| |____________________________________________| |__
+(__   ____________________________________________   __)
+   | |                                            | |
+     */
 }
