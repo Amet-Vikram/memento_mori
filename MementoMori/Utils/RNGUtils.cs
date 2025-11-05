@@ -16,8 +16,8 @@ public class RNGUtils
     public int rollDice()
     {
         int rolledNumber = rnd.Next(diceMin, diceMax);
-        playRollingSequence();
-        cp.WriteBlue($"\n****************\n Rolled a {rolledNumber}\n**************** \n");
+        cp.PlayRollingSequence(null);
+        cp.WriteLnBlue($"\n****************\n Rolled a {rolledNumber}\n**************** \n");
 
         return rolledNumber;
     }
@@ -26,25 +26,15 @@ public class RNGUtils
     {
         int rolledFirst = rnd.Next(diceMin, diceMax);
         int rolledSecond = rnd.Next(diceMin, diceMax);
-        playRollingSequence();
-        cp.WriteBlue($"\n****************\n Rolled a {rolledFirst} and a {rolledSecond}\n**************** \n");
+        cp.PlayRollingSequence(null);
+        cp.WriteLnBlue($"\n****************\n Rolled a {rolledFirst} and a {rolledSecond}\n**************** \n");
 
         return rolledFirst + rolledSecond;
     }
 
-    void playRollingSequence()
-    {
-        for (int i = 0; i <= 2; i++)
-        {
-            Console.Write(".");
-            Thread.Sleep(1000);
-        }
-
-    }
-
     public int generateRNG(int Max, int Min)
     {
-        return rnd.Next(Min, Max);
+        return rnd.Next(Min, Max + 1);
     }
 }
 

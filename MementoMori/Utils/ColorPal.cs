@@ -1,9 +1,16 @@
 ﻿public class ColorPal
 {
     ConsoleColor defaultColor = ConsoleColor.Gray;
-    public void WriteBlue(string text)
+    public void WriteLnBlue(string text)
     {
         Console.ForegroundColor = ConsoleColor.Blue;
+        Console.WriteLine(text);
+        Console.ForegroundColor = defaultColor;
+    }
+
+    public void WriteLnGreen(string text)
+    {
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine(text);
         Console.ForegroundColor = defaultColor;
     }
@@ -11,21 +18,40 @@
     public void WriteGreen(string text)
     {
         Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine(text);
+        Console.Write(text);
         Console.ForegroundColor = defaultColor;
     }
 
-    public void WriteRed(string text)
+    public void WriteLnRed(string text)
     {
         Console.ForegroundColor = ConsoleColor.DarkRed;
         Console.WriteLine(text);
         Console.ForegroundColor = defaultColor;
     }
 
-    public void WriteYellow(string text)
+    public void WriteLnYellow(string text)
     {
         Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine(text);
         Console.ForegroundColor = defaultColor;
+    }
+
+    public void WriteLnWhite(string text)
+    {
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine(text);
+        Console.ForegroundColor = defaultColor;
+    }
+
+    public void PlayRollingSequence(ConsoleColor? color)
+    {
+        for (int i = 0; i <= 2; i++)
+        {
+            Console.ForegroundColor = color ?? ConsoleColor.White;
+            Console.Write(".");
+            Thread.Sleep(1000);
+            Console.ForegroundColor = defaultColor;
+        }
+
     }
 }

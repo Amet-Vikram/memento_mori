@@ -10,13 +10,29 @@ public enum MenuType
     Contingencies,
     Item
 }
+
+public enum CombatResult
+{
+    Won,
+    Lost,
+    Tie
+}
 public class Menus
 {
+    public Menus()
+    {
+        this.GestureChoices.AddRange([sRock, sPaper, sScissors]);
+    }
     ColorPal cp = new ColorPal();
-    List<string> gestureChoices = ["Stone", "Paper", "Scissors"];
-    List<string> contingencyChoices = ["Attack", "Use Item", "Retreat"];
 
-    Items[] itemChoices = {
+    public string sRock = "Rock";
+    public string sPaper = "Paper";
+    public string sScissors = "Scissors";
+
+    public List<string> ContingencyChoices = ["Attack", "Use Item", "Retreat"];
+    public List<string> GestureChoices = [];
+
+    public Items[] ItemChoices = {
         new HealthFlask(name :"Small Health Flask", description: "Heal 25", rollTarget: 2, buffValue: 25),
         new HealthFlask(name: "Large Health Flask", description: "Heal 50", rollTarget: 4, buffValue: 50),
         new StrengthPotion(name: "Sharpen Weapon", description: "Add 10 Damage", rollTarget: 9, buffValue: 10),
@@ -31,13 +47,13 @@ public class Menus
         switch (type)
         {
             case MenuType.AtkGesture:
-                resolvedIndex = showAndPickAnItem(menuOptions: gestureChoices);
+                resolvedIndex = showAndPickAnItem(menuOptions: GestureChoices);
                 break;
             case MenuType.Contingencies:
-                resolvedIndex = showAndPickAnItem(menuOptions: contingencyChoices);
+                resolvedIndex = showAndPickAnItem(menuOptions: ContingencyChoices);
                 break;
             case MenuType.Item:
-                resolvedIndex = showAndPickAnItem(menuOptions: itemChoices.Select(o => o.Name).ToList());
+                resolvedIndex = showAndPickAnItem(menuOptions: ItemChoices.Select(o => o.Name).ToList());
                 break;
         }
 
@@ -50,23 +66,27 @@ public class Menus
         {
             Console.WriteLine($"{i + 1}. {menuOptions[i]}");
         }
-        // 
 
         int? choice = null;
 
         while (choice == null)
         {
-            Console.Write("Enter your choice:");
+            Console.Write(">");
 
-            choice = int.Parse(Console.ReadLine()); //<-- Use Try Parse
-            if (choice == null)
+            bool didParse = int.TryParse(Console.ReadLine(), out int parsedChoice);
+
+            if (didParse)
             {
-                cp.WriteRed("Please enter your choice...");
+                choice = parsedChoice;
+                if (choice > menuOptions.Count || choice < 0)
+                {
+                    cp.WriteLnRed("Invalid Choice. Pick a number from the list.");
+                    choice = null;
+                }
             }
-            if (choice > menuOptions.Count || choice < 0)
+            else
             {
-                cp.WriteRed("Invalid Choice. Enter Again.");
-                choice = null;
+                cp.WriteLnRed("Please enter your choice...");
             }
         }
 

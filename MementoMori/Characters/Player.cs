@@ -24,6 +24,19 @@ public class Player : Entity
         return $"\nName: {this.Name}\nHealth: {getHealth()}\nAttack: {getAttack()}";
     }
 
+    public void takeDamage(int damage) 
+    {
+        setHealth(getHealth() - damage);
+    }
 
+    public void addDamage(int damage)
+    {
+        setAttack(getAttack() + damage);
+    }
+
+    public void addHealth(int health)
+    {
+        setAttack(getHealth() + health);
+    }
 }
 
