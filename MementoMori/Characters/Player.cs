@@ -8,6 +8,8 @@ public class Player : Entity
 {
     RNGUtils rng = new RNGUtils();
 
+    int MAX_PLAYER_TOT_HEALTH = 120;
+
     int pHealthMax = 101, pHealthMin = 50;
     int pAttackMax = 11, pAttackMin = 5;
     public Player(string Name)
@@ -24,8 +26,13 @@ public class Player : Entity
         return $"\nName: {this.Name}\nHealth: {getHealth()}\nAttack: {getAttack()}";
     }
 
-    public void takeDamage(int damage) 
+    public void takeDamage(int damage)
     {
+        if ((getHealth() - damage) < 0)
+        {
+            setHealth(0);
+            return;
+        }
         setHealth(getHealth() - damage);
     }
 
@@ -36,7 +43,12 @@ public class Player : Entity
 
     public void addHealth(int health)
     {
-        setAttack(getHealth() + health);
+        if ((getHealth() + health) >= MAX_PLAYER_TOT_HEALTH)
+        {
+            setHealth(MAX_PLAYER_TOT_HEALTH);
+            return;
+        }
+        setHealth(getHealth() + health);
     }
 }
 

@@ -18,5 +18,5 @@ public abstract class Items
     }
 
     // Condition to be met for this Item to be consumed.
-    public abstract bool consume();
+    public abstract bool resolveDidConsume();
 }

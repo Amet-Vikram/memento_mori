@@ -31,6 +31,11 @@ public class Monster : Entity
 
     public void takeDamage(int damage)
     {
+        if ((getHealth() - damage) < 0)
+        {
+            setHealth(0);
+            return;
+        }
         setHealth(getHealth() - damage);
     }
 }

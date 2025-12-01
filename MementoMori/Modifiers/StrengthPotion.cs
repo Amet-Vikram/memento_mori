@@ -4,6 +4,7 @@
     int buffValue;
 
     RNGUtils dice = new RNGUtils();
+    ColorPal cp = new ColorPal();
     ConsumableType type = ConsumableType.AtkBuff;
     public StrengthPotion(string name, string description, int rollTarget, int buffValue) : base(name, description)
     {
@@ -15,14 +16,16 @@
         this.buffValue = buffValue;
     }
 
-    public override bool consume()
+    public override bool resolveDidConsume()
     {
         int rolledNumber = dice.rollTwoDice();
 
         if (rolledNumber == targetRoll)
         {
+            cp.WriteLnGreen($"Attack increased by {buffValue}.");
             return true;
         }
+        cp.WriteLnRed("Failed.");
         return false;
     }
 

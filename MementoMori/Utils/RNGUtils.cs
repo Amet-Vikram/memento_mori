@@ -16,7 +16,7 @@ public class RNGUtils
     public int rollDice()
     {
         int rolledNumber = rnd.Next(diceMin, diceMax);
-        cp.PlayRollingSequence(null);
+        cp.PlayRollingSequence(ConsoleColor.White);
         cp.WriteLnBlue($"\n****************\n Rolled a {rolledNumber}\n**************** \n");
 
         return rolledNumber;
@@ -26,7 +26,7 @@ public class RNGUtils
     {
         int rolledFirst = rnd.Next(diceMin, diceMax);
         int rolledSecond = rnd.Next(diceMin, diceMax);
-        cp.PlayRollingSequence(null);
+        cp.PlayRollingSequence(color: ConsoleColor.White);
         cp.WriteLnBlue($"\n****************\n Rolled a {rolledFirst} and a {rolledSecond}\n**************** \n");
 
         return rolledFirst + rolledSecond;

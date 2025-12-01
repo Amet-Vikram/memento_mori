@@ -43,6 +43,13 @@
         Console.ForegroundColor = defaultColor;
     }
 
+    public void WriteWhite(string text)
+    {
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.Write(text);
+        Console.ForegroundColor = defaultColor;
+    }
+
     public void PlayRollingSequence(ConsoleColor? color)
     {
         for (int i = 0; i <= 2; i++)

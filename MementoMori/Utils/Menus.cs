@@ -11,25 +11,23 @@ public enum MenuType
     Item
 }
 
-public enum CombatResult
-{
-    Won,
-    Lost,
-    Tie
-}
 public class Menus
 {
     public Menus()
     {
         this.GestureChoices.AddRange([sRock, sPaper, sScissors]);
+        this.ContingencyChoices.AddRange([sPunish, sUseItem]);
     }
     ColorPal cp = new ColorPal();
 
-    public string sRock = "Rock";
-    public string sPaper = "Paper";
-    public string sScissors = "Scissors";
+    public string sRock = $"{Emoji.Mount_Fuji} Rock";
+    public string sPaper = $"{Emoji.Scroll} Paper";
+    public string sScissors = $"{Emoji.Scissors} Scissors";
+    public string sPunish = "Punish";
+    public string sUseItem = "Use Item";
 
-    public List<string> ContingencyChoices = ["Attack", "Use Item", "Retreat"];
+    //public List<string> ContingencyChoices = ["Punish", "Use Item", "Retreat"];
+    public List<string> ContingencyChoices = [];
     public List<string> GestureChoices = [];
 
     public Items[] ItemChoices = {
@@ -40,7 +38,7 @@ public class Menus
     };
 
 
-    public int viewAndRead(MenuType type)
+    public int viewAndReadMenu(MenuType type)
     {
         int resolvedIndex = 0;
 

@@ -1,10 +1,18 @@
 ﻿using System.Numerics;
 
+public enum CombatResult
+{
+    Won,
+    Lost,
+    Tie
+}
+
 public class Game
 {
     RNGUtils dice = new RNGUtils();
     Menus menu = new Menus();
     ColorPal cp = new ColorPal();
+    Emoji emoji = new Emoji();
 
     // MONSTER
     Monster monster = new Monster("RADAHRR");
@@ -16,17 +24,13 @@ public class Game
     {
         Console.WriteLine("<=============>");
         Console.WriteLine("Pick a gesture:");
-        int pGestureChoice = menu.viewAndRead(MenuType.AtkGesture);
-        
-        int mGestureChoice = monster.pickGesture();
-        // Match player's gesture with that of Monster's.
+        int pGestureChoice = menu.viewAndReadMenu(MenuType.AtkGesture);
 
+        int mGestureChoice = monster.pickGesture();
+
+        // Match player's gesture with that of Monster's.
         // Print Choices
-        cp.WriteLnRed("\n\n     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
-        cp.WriteGreen($"{menu.GestureChoices[pGestureChoice]} X ");
-        cp.PlayRollingSequence(color: null);
-        cp.WriteGreen($"{menu.GestureChoices[mGestureChoice]}\n");
-        cp.WriteLnRed("     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
+        printGestureDecisions(pGestureChoice, mGestureChoice);
 
         if (menu.GestureChoices[pGestureChoice] == menu.GestureChoices[mGestureChoice]) return CombatResult.Tie;
 
@@ -52,15 +56,34 @@ public class Game
 
     void resolveParry()
     {
-        cp.WriteLnYellow("You parried");
+        cp.WriteLnYellow("You parried the attack.");
+        cp.WriteLnWhite("Pick a contingency:");
+        int pContChoice = menu.viewAndReadMenu(MenuType.Contingencies);
+
+        if (menu.ContingencyChoices[pContChoice] == menu.sPunish)
+        {
+            // TODO: EXPLAIN THE PLAYER WHAT HAPPENED !!
+            // Run Dice sequence and do direct damage
+            int diceRoll = dice.rollDice();
+            if (diceRoll == 1 || diceRoll == 6)
+            {
+                monster.takeDamage(player.getAttack());
+            }
+        }
+        if (menu.ContingencyChoices[pContChoice] == menu.sUseItem)
+        {
+            // Show Items and run sequence
+            int pItemChoice = menu.viewAndReadMenu(MenuType.Item);
+
+            menu.ItemChoices[pItemChoice].resolveDidConsume();
+        }
     }
 
-    public void run() 
+    public void run()
     {
         registerPlayer();
 
         bool didWin = false;
-
         Console.WriteLine($"\n\nFight {monster.Name}\n\n");
         while (!didWin)
         {
@@ -99,7 +122,7 @@ public class Game
         Console.WriteLine("You Won!!!");
     }
 
-    void registerPlayer() 
+    void registerPlayer()
     {
         Console.WriteLine("Welcome to a wild adventure!!");
 
@@ -119,4 +142,13 @@ public class Game
         player = new Player(playerName);
         Console.WriteLine($"Here are initial your stats: {player.getPlayerStats()}");
     }
-}
+
+    void printGestureDecisions(int pGestureIndex, int mGestureIndex)
+    {
+        //cp.WriteLnRed("\n\n     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
+        cp.WriteGreen($"{menu.GestureChoices[pGestureIndex]} {Emoji.X} ");
+        cp.PlayRollingSequence(color: null);
+        cp.WriteGreen($"{menu.GestureChoices[mGestureIndex]}\n");
+        //cp.WriteLnRed("     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
+    }
+}   
