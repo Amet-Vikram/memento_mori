@@ -27,6 +27,7 @@ public class Combat
 
     Menus menu = new Menus();
     ColorPal cp = new ColorPal();
+    RNGUtils dice = new RNGUtils();
 
 
     GestureMatchResult resolveConflict()
