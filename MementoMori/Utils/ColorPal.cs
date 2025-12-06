@@ -28,11 +28,23 @@
         Console.WriteLine(text);
         Console.ForegroundColor = defaultColor;
     }
+    public void WriteRed(string text)
+    {
+        Console.ForegroundColor = ConsoleColor.DarkRed;
+        Console.Write(text);
+        Console.ForegroundColor = defaultColor;
+    }
 
     public void WriteLnYellow(string text)
     {
         Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine(text);
+        Console.ForegroundColor = defaultColor;
+    }
+    public void WriteYellow(string text)
+    {
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.Write(text);
         Console.ForegroundColor = defaultColor;
     }
 
