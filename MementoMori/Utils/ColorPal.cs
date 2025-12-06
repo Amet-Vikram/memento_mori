@@ -8,6 +8,13 @@
         Console.ForegroundColor = defaultColor;
     }
 
+    public void WriteBlue(string text)
+    {
+        Console.ForegroundColor = ConsoleColor.Blue;
+        Console.Write(text);
+        Console.ForegroundColor = defaultColor;
+    }
+
     public void WriteLnGreen(string text)
     {
         Console.ForegroundColor = ConsoleColor.Green;
@@ -58,6 +65,13 @@
     public void WriteWhite(string text)
     {
         Console.ForegroundColor = ConsoleColor.White;
+        Console.Write(text);
+        Console.ForegroundColor = defaultColor;
+    }
+
+    public void WriteGray(string text)
+    {
+        Console.ForegroundColor = ConsoleColor.Gray;
         Console.Write(text);
         Console.ForegroundColor = defaultColor;
     }
