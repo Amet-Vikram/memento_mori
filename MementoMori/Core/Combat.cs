@@ -20,21 +20,42 @@ public class Combat
     { 
         this.player = player;
         this.monster = monster;
+        gestureChoices.AddRange([sRock, sPaper, sScissors]);
+        contingencyChoices.AddRange([sPunish, sUseItem]);
     }
 
     Player player;
     Monster monster;
 
-    Menus menu = new Menus();
+    Input input = new Input(); 
     ColorPal cp = new ColorPal();
     RNGUtils dice = new RNGUtils();
 
+    // Gestures
+    string sRock = $"{Emoji.Mount_Fuji} Rock";
+    string sPaper = $"{Emoji.Scroll} Paper";
+    string sScissors = $"{Emoji.Scissors} Scissors";
 
-    GestureMatchResult resolveConflict()
+    // Contingencies
+    string sPunish = "Punish";
+    string sUseItem = "Use Item";
+
+    // Available items during combat
+    Items[] itemChoices = {
+        new HealthFlask(name :"Small Health Flask", description: "Heal 10", rollTarget: 2, buffValue: 10),
+        new HealthFlask(name: "Large Health Flask", description: "Heal 20", rollTarget: 4, buffValue: 20),
+        new StrengthPotion(name: "Sharpen Weapon", description: "Add 10 Damage", rollTarget: 9, buffValue: 10),
+        new StrengthPotion(name: "Focus", description: "Add 5 Damage", rollTarget: 6, buffValue: 5)
+    };
+
+    List<string> gestureChoices = [];
+    List<string> contingencyChoices = [];
+
+    GestureMatchResult resolveConflict() 
     {
         Console.WriteLine("<=============>");
         Console.WriteLine("Pick a gesture:");
-        int pGestureChoice = menu.viewAndReadMenu(MenuType.AtkGesture);
+        int pGestureChoice = input.showAndPickAnItem(gestureChoices);
 
         int mGestureChoice = monster.pickGesture();
 
@@ -42,21 +63,21 @@ public class Combat
         // Print Choices
         printGestureDecisions(pGestureChoice, mGestureChoice);
 
-        if (menu.GestureChoices[pGestureChoice] == menu.GestureChoices[mGestureChoice]) return GestureMatchResult.Tie;
+        if (gestureChoices[pGestureChoice] == gestureChoices[mGestureChoice]) return GestureMatchResult.Tie;
 
-        if (menu.GestureChoices[pGestureChoice] == menu.sRock)
+        if (gestureChoices[pGestureChoice] == sRock)
         {
-            if (menu.GestureChoices[mGestureChoice] == menu.sPaper) return GestureMatchResult.Lost;
+            if (gestureChoices[mGestureChoice] == sPaper) return GestureMatchResult.Lost;
             return GestureMatchResult.Won;
         }
-        else if (menu.GestureChoices[pGestureChoice] == menu.sPaper)
+        else if (gestureChoices[pGestureChoice] == sPaper)
         {
-            if (menu.GestureChoices[mGestureChoice] == menu.sScissors) return GestureMatchResult.Lost;
+            if (gestureChoices[mGestureChoice] == sScissors) return GestureMatchResult.Lost;
             return GestureMatchResult.Won;
         }
-        else if (menu.GestureChoices[pGestureChoice] == menu.sScissors)
+        else if (gestureChoices[pGestureChoice] == sScissors)
         {
-            if (menu.GestureChoices[mGestureChoice] == menu.sRock) return GestureMatchResult.Lost;
+            if (gestureChoices[mGestureChoice] == sRock) return GestureMatchResult.Lost;
             return GestureMatchResult.Won;
         }
         Console.WriteLine("<=============>");
@@ -68,9 +89,9 @@ public class Combat
     {
         cp.WriteLnYellow("You parried the attack.");
         cp.WriteLnWhite("Pick a contingency:");
-        int pContChoice = menu.viewAndReadMenu(MenuType.Contingencies);
+        int pContChoice = input.showAndPickAnItem(contingencyChoices);
 
-        if (menu.ContingencyChoices[pContChoice] == menu.sPunish)
+        if (contingencyChoices[pContChoice] == sPunish)
         {
             // TODO: EXPLAIN THE PLAYER WHAT HAPPENED !!
             // Run Dice sequence and do direct damage
@@ -80,22 +101,22 @@ public class Combat
                 monster.takeDamage(player.getAttack());
             }
         }
-        if (menu.ContingencyChoices[pContChoice] == menu.sUseItem)
+        if (contingencyChoices[pContChoice] == sUseItem)
         {
             // TODO: Implement the logic to buuff stats
             // Show Items and run sequence
-            int pItemChoice = menu.viewAndReadMenu(MenuType.Item);
+            int pItemChoice = input.showAndPickAnItem(itemChoices.Select(o => o.Name).ToList());
 
-            menu.ItemChoices[pItemChoice].resolveDidConsume();
+            itemChoices[pItemChoice].resolveDidConsume();
         }
     }
 
     void printGestureDecisions(int pGestureIndex, int mGestureIndex)
     {
         //cp.WriteLnRed("\n\n     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
-        cp.WriteGreen($"{menu.GestureChoices[pGestureIndex]} {Emoji.X} ");
+        cp.WriteGreen($"{gestureChoices[pGestureIndex]} {Emoji.X} ");
         cp.PlayRollingSequence(color: null);
-        cp.WriteGreen($"{menu.GestureChoices[mGestureIndex]}\n");
+        cp.WriteGreen($"{gestureChoices[mGestureIndex]}\n");
         //cp.WriteLnRed("     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
     }
 

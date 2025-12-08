@@ -24,9 +24,11 @@ public class Adventure
         populateMap();
     }
 
-    Player player;
     ColorPal cp = new ColorPal();
     RNGUtils rngUtils = new RNGUtils();
+    Input menu = new Input();
+
+    Player player;
     int gridSize;
     Room[,] map;
 
@@ -127,6 +129,11 @@ public class Adventure
         }
     }
 
+    public void enterLoop() 
+    {
+        // Start Adventure Loop
+        // Adventrure loop ends when: 1. Player dies 2. Reaches Map end (defeating the boss)
+    }
 }
 
 public class Room

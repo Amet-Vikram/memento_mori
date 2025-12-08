@@ -15,22 +15,22 @@ public class Game
 
     public void run()
     {
-        //registerPlayer();
+        registerPlayer();
 
         //// Adventure Loop
-        //Adventure adventure = new Adventure(gridSize: 7, player: player);
+        //Adventure adventure = new Adventure(gridSize: 9, player: player);
         //// Draw Grid 3x3
         //adventure.drawGrid(4, 5);
 
         // Room Design
-        List<Directions> exits = [Directions.North, Directions.East];
-        Room room = new Room(RoomType.Boss, exits);
-        room.draw();
+        //List<Directions> exits = [Directions.North, Directions.East];
+        //Room room = new Room(RoomType.Boss, exits);
+        //room.draw();
 
 
         // Combat Loop
-        //Combat combat = new Combat(player, monster);
-        //CombatResult result = combat.enterLoop();
+        Combat combat = new Combat(player, monster);
+        CombatResult result = combat.enterLoop();
     }
 
     void registerPlayer()
