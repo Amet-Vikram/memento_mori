@@ -6,15 +6,25 @@
     Boss,
 }
 
+public enum Directions
+{
+    North,
+    East,
+    South,
+    West,
+}
+
 public class Adventure
 {
-    public Adventure(int gridSize)
+    public Adventure(int gridSize, Player player)
     {
+        this.player = player;
         this.gridSize = gridSize;
         map = new Room[gridSize, gridSize];
-        generateMap();
+        populateMap();
     }
 
+    Player player;
     ColorPal cp = new ColorPal();
     RNGUtils rngUtils = new RNGUtils();
     int gridSize;
@@ -26,7 +36,7 @@ public class Adventure
         {
             string separator = (row == 0) ? " " : "|";
             string separatorAtLast = (row > 0 && row < gridSize) ? "|" : "";
-            //string cellState = "Empty";
+
             // ROOF & CELL FLOOR
             for (int i = 0; i < gridSize; i++)
             {
@@ -51,6 +61,7 @@ public class Adventure
                 // Render Cell State
                 if (row == playerX && col == playerY)
                 {
+                    // Overwrite the cell with player location
                     renderPlayerCell();
                 }
                 else
@@ -101,14 +112,16 @@ public class Adventure
         cp.WriteBlue("P");
     }
 
-    void generateMap()
+    void populateMap()
     {
+        // TODO: Parse the JSON map
         for (int row = 0; row < gridSize; row++)
         {
             for (int col = 0; col < gridSize; col++)
             {
                 int index = rngUtils.generateRNG(3, 0);
-                map[row, col] = new Room((RoomType)index);
+                List<Directions> exits = [Directions.South, Directions.West];
+                map[row, col] = new Room((RoomType)index, exits);
                 //Console.WriteLine($"{map[row, col].Type} & {index}");
             }
         }
@@ -119,13 +132,79 @@ public class Adventure
 public class Room
 {
     RoomType type;
+    List<Directions> roomExits;
+    ColorPal cp = new ColorPal();
 
     public RoomType Type
     {
         get { return type; }
     }
-    public Room(RoomType type)
+    public Room(RoomType type, List<Directions> roomExits)
     {
         this.type = type;
+        this.roomExits = roomExits;
     }
+
+    public void draw()
+    {
+        // Draw Roof
+        drawRoof();
+        // Draw Adjacent Walls
+        drawArea();
+        // Draw Floor
+        drawFloor();
+    }
+
+    void drawRoof() 
+    {
+        if (roomExits.Contains(Directions.North))
+        {
+            cp.WriteLnWhite("    ____________    ____________\r\n   |  __________/  \\__________  |");
+        }
+        else 
+        {
+            cp.WriteLnWhite("    ____________________________\r\n   |  ________________________  |");
+        }
+    }
+
+    void drawArea()
+    {
+        bool hasEast = roomExits.Contains(Directions.East);
+        bool hasWest = roomExits.Contains(Directions.West);
+        string layerOne = (hasWest ? " / " : "| |") + "                        " + (hasEast ? " \\ " : "| |");
+        string layerTwo = (hasWest ? "   " : "| |") + "                        " + (hasEast ? "   " : "| |"); ;
+        string layerThree = (hasWest ? " \\ " : "| |") + "                        " + (hasEast ? " / " : "| |");
+        cp.WriteLnWhite("   | |                        | |\r\n   | |                        | |\r\n   | |                        | |");
+        cp.WriteLnWhite($"   {layerOne}");
+        cp.WriteLnWhite($"   {layerTwo}");
+        cp.WriteLnWhite($"   {layerThree}");
+        cp.WriteLnWhite("   | |                        | |\r\n   | |                        | |\r\n   | |                        | |");
+    }
+
+    void drawFloor()
+    {
+        if (roomExits.Contains(Directions.South))
+        {
+            cp.WriteLnWhite("   | |__________    __________| |\r\n   |____________\\  /____________|");
+        }
+        else
+        {
+            cp.WriteLnWhite("   | |________________________| |\r\n   |____________________________|");
+        }
+    }
+
+    /*
+    ____________    ____________
+   |  __________/  \__________  |
+   | |                        | |
+   | |                        | |
+   | |                        | |
+    /                          \
+
+    \                          /
+   | |                        | |
+   | |                        | |
+   | |__________    __________| |
+   |____________\  /____________|
+     */
 }

@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using System;
+using System.Numerics;
 
 
 
@@ -16,10 +17,15 @@ public class Game
     {
         //registerPlayer();
 
-        // Adventure Loop
-        Adventure adventure = new Adventure(gridSize: 7);
-        // Draw Grid 3x3
-        adventure.drawGrid(4, 5);
+        //// Adventure Loop
+        //Adventure adventure = new Adventure(gridSize: 7, player: player);
+        //// Draw Grid 3x3
+        //adventure.drawGrid(4, 5);
+
+        // Room Design
+        List<Directions> exits = [Directions.North, Directions.East];
+        Room room = new Room(RoomType.Boss, exits);
+        room.draw();
 
 
         // Combat Loop

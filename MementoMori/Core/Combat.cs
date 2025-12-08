@@ -82,6 +82,7 @@ public class Combat
         }
         if (menu.ContingencyChoices[pContChoice] == menu.sUseItem)
         {
+            // TODO: Implement the logic to buuff stats
             // Show Items and run sequence
             int pItemChoice = menu.viewAndReadMenu(MenuType.Item);
 

@@ -8,15 +8,24 @@ public enum MenuType
 {
     AtkGesture,
     Contingencies,
-    Item
+    Item,
+    Directions,
 }
 
 public class Menus
 {
     public Menus()
     {
-        this.GestureChoices.AddRange([sRock, sPaper, sScissors]);
-        this.ContingencyChoices.AddRange([sPunish, sUseItem]);
+        GestureChoices.AddRange([sRock, sPaper, sScissors]);
+        ContingencyChoices.AddRange([sPunish, sUseItem]);
+        DirectionChoices.AddRange(
+            [
+                Directions.North.ToString(),
+                Directions.East.ToString(),
+                Directions.South.ToString(),
+                Directions.West.ToString(),
+            ]
+        );
     }
     ColorPal cp = new ColorPal();
 
@@ -26,13 +35,13 @@ public class Menus
     public string sPunish = "Punish";
     public string sUseItem = "Use Item";
 
-    //public List<string> ContingencyChoices = ["Punish", "Use Item", "Retreat"];
     public List<string> ContingencyChoices = [];
     public List<string> GestureChoices = [];
+    public List<string> DirectionChoices = [];
 
     public Items[] ItemChoices = {
-        new HealthFlask(name :"Small Health Flask", description: "Heal 25", rollTarget: 2, buffValue: 25),
-        new HealthFlask(name: "Large Health Flask", description: "Heal 50", rollTarget: 4, buffValue: 50),
+        new HealthFlask(name :"Small Health Flask", description: "Heal 10", rollTarget: 2, buffValue: 10),
+        new HealthFlask(name: "Large Health Flask", description: "Heal 20", rollTarget: 4, buffValue: 20),
         new StrengthPotion(name: "Sharpen Weapon", description: "Add 10 Damage", rollTarget: 9, buffValue: 10),
         new StrengthPotion(name: "Focus", description: "Add 5 Damage", rollTarget: 6, buffValue: 5)
     };
@@ -49,6 +58,9 @@ public class Menus
                 break;
             case MenuType.Contingencies:
                 resolvedIndex = showAndPickAnItem(menuOptions: ContingencyChoices);
+                break;
+            case MenuType.Directions:
+                resolvedIndex = showAndPickAnItem(menuOptions: DirectionChoices);
                 break;
             case MenuType.Item:
                 resolvedIndex = showAndPickAnItem(menuOptions: ItemChoices.Select(o => o.Name).ToList());
