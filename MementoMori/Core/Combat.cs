@@ -12,7 +12,7 @@ public enum GestureMatchResult
 public enum CombatResult
 {
     Won,
-    Lost
+    Lost // Allow player to loose once, because of something he was given at the beginning of adventure
 }
 public class Combat 
 {
@@ -120,7 +120,7 @@ public class Combat
         //cp.WriteLnRed("     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
     }
 
-    public CombatResult enterLoop()
+    public CombatResult enterCombatLoop()
     {
 
         bool didWin = false;

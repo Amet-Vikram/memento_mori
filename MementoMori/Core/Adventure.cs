@@ -1,11 +1,4 @@
-﻿public enum RoomType
-{
-    Empty,
-    Wilderness,
-    Village,
-    Boss,
-}
-
+﻿
 public enum Directions
 {
     North,
@@ -14,25 +7,39 @@ public enum Directions
     West,
 }
 
+public enum AdventureResult
+{
+    Won,
+    Defeated
+}
+
 public class Adventure
 {
-    public Adventure(int gridSize, Player player)
+    public Adventure(Room[,] loadedMap, Player player)
     {
         this.player = player;
-        this.gridSize = gridSize;
-        map = new Room[gridSize, gridSize];
+        map = loadedMap;
         populateMap();
     }
 
     ColorPal cp = new ColorPal();
     RNGUtils rngUtils = new RNGUtils();
-    Input menu = new Input();
+    Input input = new Input();
 
     Player player;
-    int gridSize;
+    int gridSize = 9;
+
+    public int GridSize
+    {
+        get { return gridSize; }
+    }
+
     Room[,] map;
 
-    public void drawGrid(int playerX, int playerY)
+    // Adventure actions
+
+
+    public void drawMap(int playerX, int playerY)
     {
         for (int row = 0; row < gridSize; row++)
         {
@@ -123,95 +130,35 @@ public class Adventure
             {
                 int index = rngUtils.generateRNG(3, 0);
                 List<Directions> exits = [Directions.South, Directions.West];
-                map[row, col] = new Room((RoomType)index, exits);
+                map[row, col] = new WildernessRoom((RoomType)index, exits, "");
                 //Console.WriteLine($"{map[row, col].Type} & {index}");
             }
         }
     }
 
-    public void enterLoop() 
+    public void enterAdventureLoop(Room? lastRoom)
     {
+        Room currentRoom = lastRoom ?? map[gridSize, gridSize];
         // Start Adventure Loop
         // Adventrure loop ends when: 1. Player dies 2. Reaches Map end (defeating the boss)
-    }
-}
 
-public class Room
-{
-    RoomType type;
-    List<Directions> roomExits;
-    ColorPal cp = new ColorPal();
+        // Player can
+        // 1. Move(4 directions)
+        // 2. Lurk (Wait for an enemey to show up)
+        // 3. Rest (Increase bit of health if conditions are met, they can get ambused too)
+        // 4. Open Map (prints the map with legend)
+        // 5. Interact
+        // 5.1 Talk (if there is a traveller around to exchange info)
+        // 5.2 Buy Stuff at village...
+        bool isPlayerExploring = true;
 
-    public RoomType Type
-    {
-        get { return type; }
-    }
-    public Room(RoomType type, List<Directions> roomExits)
-    {
-        this.type = type;
-        this.roomExits = roomExits;
-    }
-
-    public void draw()
-    {
-        // Draw Roof
-        drawRoof();
-        // Draw Adjacent Walls
-        drawArea();
-        // Draw Floor
-        drawFloor();
-    }
-
-    void drawRoof() 
-    {
-        if (roomExits.Contains(Directions.North))
+        while (isPlayerExploring)
         {
-            cp.WriteLnWhite("    ____________    ____________\r\n   |  __________/  \\__________  |");
-        }
-        else 
-        {
-            cp.WriteLnWhite("    ____________________________\r\n   |  ________________________  |");
+            //1. Draw Room
+            currentRoom.draw();
+            isPlayerExploring = false;
+
+            //2. Show Player Options
         }
     }
-
-    void drawArea()
-    {
-        bool hasEast = roomExits.Contains(Directions.East);
-        bool hasWest = roomExits.Contains(Directions.West);
-        string layerOne = (hasWest ? " / " : "| |") + "                        " + (hasEast ? " \\ " : "| |");
-        string layerTwo = (hasWest ? "   " : "| |") + "                        " + (hasEast ? "   " : "| |"); ;
-        string layerThree = (hasWest ? " \\ " : "| |") + "                        " + (hasEast ? " / " : "| |");
-        cp.WriteLnWhite("   | |                        | |\r\n   | |                        | |\r\n   | |                        | |");
-        cp.WriteLnWhite($"   {layerOne}");
-        cp.WriteLnWhite($"   {layerTwo}");
-        cp.WriteLnWhite($"   {layerThree}");
-        cp.WriteLnWhite("   | |                        | |\r\n   | |                        | |\r\n   | |                        | |");
-    }
-
-    void drawFloor()
-    {
-        if (roomExits.Contains(Directions.South))
-        {
-            cp.WriteLnWhite("   | |__________    __________| |\r\n   |____________\\  /____________|");
-        }
-        else
-        {
-            cp.WriteLnWhite("   | |________________________| |\r\n   |____________________________|");
-        }
-    }
-
-    /*
-    ____________    ____________
-   |  __________/  \__________  |
-   | |                        | |
-   | |                        | |
-   | |                        | |
-    /                          \
-
-    \                          /
-   | |                        | |
-   | |                        | |
-   | |__________    __________| |
-   |____________\  /____________|
-     */
 }

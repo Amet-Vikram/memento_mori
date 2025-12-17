@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Numerics;
+using System.Reflection;
 
 
 
@@ -15,12 +16,17 @@ public class Game
 
     public void run()
     {
-        registerPlayer();
+        //registerPlayer();
 
-        //// Adventure Loop
-        //Adventure adventure = new Adventure(gridSize: 9, player: player);
-        //// Draw Grid 3x3
-        //adventure.drawGrid(4, 5);
+        // Adventure Loop
+        Room[,] savedMap = new Room[9, 9]; // Load Saved state here
+        Adventure adventure = new Adventure(loadedMap: savedMap, player: player);
+        // Draw Grid 3x3
+        //adventure.drawMap(4, 5);
+
+        List<Directions> exits = [Directions.South, Directions.West];
+        Room lastRoom = new WildernessRoom((RoomType)1, exits, "");
+        adventure.enterAdventureLoop(lastRoom);
 
         // Room Design
         //List<Directions> exits = [Directions.North, Directions.East];
@@ -29,8 +35,8 @@ public class Game
 
 
         // Combat Loop
-        Combat combat = new Combat(player, monster);
-        CombatResult result = combat.enterLoop();
+        //Combat combat = new Combat(player, monster);
+        //CombatResult result = combat.enterCombatLoop();
     }
 
     void registerPlayer()
