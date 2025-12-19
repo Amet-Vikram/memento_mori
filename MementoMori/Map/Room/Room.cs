@@ -1,16 +1,25 @@
-﻿public enum RoomType
+﻿using System.Text.Json.Serialization;
+
+public enum RoomType
 {
     Empty,
     Wilderness,
     Village,
+    QuestRoom,
     Boss,
 }
 
-abstract public class Room
+public class Room
 {
+    [JsonInclude]
     RoomType type;
+
+    [JsonInclude]
     List<Directions> roomExits;
+
+    [JsonInclude]
     string description;
+
     protected ColorPal cp = new ColorPal();
 
     // Type of monsters to be found...
@@ -30,7 +39,9 @@ abstract public class Room
         get { return roomExits; }
     }
 
-    protected Room(RoomType type, List<Directions> roomExits, string description)
+    public Room() { }
+
+    public Room(RoomType type, List<Directions> roomExits, string description)
     {
         this.type = type;
         this.roomExits = roomExits;

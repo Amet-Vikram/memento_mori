@@ -112,6 +112,9 @@ public class Adventure
             case RoomType.Empty:
                 cp.WriteGreen(" ");
                 break;
+            case RoomType.QuestRoom:
+                cp.WriteWithColor("Q", color: ConsoleColor.Magenta);
+                break;
             default: throw new NotImplementedException();
         }
     }
@@ -123,17 +126,21 @@ public class Adventure
 
     void populateMap()
     {
-        // TODO: Parse the JSON map
-        for (int row = 0; row < gridSize; row++)
-        {
-            for (int col = 0; col < gridSize; col++)
-            {
-                int index = rngUtils.generateRNG(3, 0);
-                List<Directions> exits = [Directions.South, Directions.West];
-                map[row, col] = new WildernessRoom((RoomType)index, exits, "");
-                //Console.WriteLine($"{map[row, col].Type} & {index}");
-            }
-        }
+        //// TODO: Parse the JSON map
+        //for (int row = 0; row < gridSize; row++)
+        //{
+        //    for (int col = 0; col < gridSize; col++)
+        //    {
+        //        int index = rngUtils.generateRNG(3, 0);
+        //        List<Directions> exits = [Directions.South, Directions.West];
+        //        map[row, col] = new WildernessRoom((RoomType)index, exits, "");
+        //        //Console.WriteLine($"{map[row, col].Type} & {index}");
+        //    }
+        //}
+
+        MapGenerator mapGenerator = new MapGenerator();
+
+        map = mapGenerator.generateGridMap();
     }
 
     public void enterAdventureLoop(Room? lastRoom)

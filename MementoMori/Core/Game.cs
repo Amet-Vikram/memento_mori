@@ -22,11 +22,11 @@ public class Game
         Room[,] savedMap = new Room[9, 9]; // Load Saved state here
         Adventure adventure = new Adventure(loadedMap: savedMap, player: player);
         // Draw Grid 3x3
-        //adventure.drawMap(4, 5);
+        adventure.drawMap(4, 5);
 
-        List<Directions> exits = [Directions.South, Directions.West];
-        Room lastRoom = new WildernessRoom((RoomType)1, exits, "");
-        adventure.enterAdventureLoop(lastRoom);
+        //List<Directions> exits = [Directions.South, Directions.West];
+        //Room lastRoom = new WildernessRoom((RoomType)1, exits, "");
+        //adventure.enterAdventureLoop(lastRoom);
 
         // Room Design
         //List<Directions> exits = [Directions.North, Directions.East];
