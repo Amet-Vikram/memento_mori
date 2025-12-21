@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Text.Json;
+using System.Text.Json.Serialization;
 
 public enum RoomType
 {
@@ -11,32 +12,32 @@ public enum RoomType
 
 public class Room
 {
-    [JsonInclude]
     RoomType type;
-
-    [JsonInclude]
     List<Directions> roomExits;
-
-    [JsonInclude]
     string description;
 
     protected ColorPal cp = new ColorPal();
 
     // Type of monsters to be found...
 
+    [JsonInclude]
     public RoomType Type
     {
         get { return type; }
+        set { type = value; }
     }
 
+    [JsonInclude]
     public string Desciption
     {
         get { return description; }
+        set { description = value; }
     }
-
+    [JsonInclude]
     public List<Directions> RoomExits
     {
         get { return roomExits; }
+        set { roomExits = value; }
     }
 
     public Room() { }
@@ -101,5 +102,4 @@ public class Room
    |____________\  /____________|
      */
 
-    // TODO: toJSON Parser... 
 }

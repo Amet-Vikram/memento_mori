@@ -4,11 +4,8 @@ using System.Text.Json.Serialization;
 
 public class MapData 
 {
-    [JsonInclude]
     int lastPlayerPosition;
-    [JsonInclude]
     int mapCellCount;
-    [JsonInclude]
     List<Room> rooms;
 
     public MapData() { }
@@ -20,13 +17,16 @@ public class MapData
         this.mapCellCount = mapCellCount;
     }
 
+    [JsonInclude]
     public List<Room> Rooms 
     {
         get { return rooms; }
     }
 
+    [JsonInclude]
     public int CellCount { get { return mapCellCount; } }
 
+    [JsonInclude]
     public int PlayerPosition { get { return lastPlayerPosition; } }
 
     public Coordinate getSavedCoordinates()
@@ -36,15 +36,5 @@ public class MapData
         int y = lastPlayerPosition / gridSize;
 
         return new Coordinate(x, y);
-    }
-
-    public MapData? fromJson(string json) 
-    {
-        return JsonSerializer.Deserialize<MapData>(json); 
-    }
-
-    public string toJson(MapData data)
-    {
-        return JsonSerializer.Serialize(data);
     }
 }

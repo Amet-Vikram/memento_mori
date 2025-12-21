@@ -1,4 +1,6 @@
 ﻿
+using System.Text.Json.Serialization;
+
 public enum Directions
 {
     North,
@@ -37,7 +39,6 @@ public class Adventure
     Room[,] map;
 
     // Adventure actions
-
 
     public void drawMap(int playerX, int playerY)
     {
@@ -141,6 +142,24 @@ public class Adventure
         MapGenerator mapGenerator = new MapGenerator();
 
         map = mapGenerator.generateGridMap();
+    }
+
+    public void saveGame()
+    {
+
+        List<Room> jsonList = new List<Room>();
+        MapGenerator mapGenerator = new MapGenerator();
+        for (int i = 0; i < GridSize; i++)
+        {
+            for (int j = 0; j < GridSize; j++)
+            {
+                jsonList.Add(map[i, j]);
+            }
+        }
+
+        //string combinedString = string.Join(",", jsonList.ToArray());
+        //mapGenerator.saveMap(combinedString);
+        mapGenerator.saveMap(jsonList);
     }
 
     public void enterAdventureLoop(Room? lastRoom)
