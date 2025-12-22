@@ -34,8 +34,8 @@ public class MapGenerator
         for (int index = 0; index < rooms.Count; index++)
         {
             // Calculate x, y from index
-            int x = index % GridSize;
-            int y = index / GridSize;
+            int y = index % GridSize;
+            int x = index / GridSize;
 
             map[x, y] = rooms[index];
         }

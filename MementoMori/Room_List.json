@@ -3,8 +3,8 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
+      1,
+      2
     ]
   },
   {
@@ -19,21 +19,19 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
     ]
   },
   {
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
+      1,
+      2
     ]
   },
   {
     "Type": 2,
-    "Desciption": "",
+    "Desciption": "Village 1",
     "RoomExits": [
       2,
       3
@@ -43,30 +41,53 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
     ]
   },
   {
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
+      1,
+      2
     ]
   },
   {
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
+      1,
       3
     ]
   },
   {
     "Type": 3,
+    "Desciption": "Quest Point",
+    "RoomExits": [
+      3
+    ]
+  },
+  {
+    "Type": 1,
     "Desciption": "",
     "RoomExits": [
+      0,
+      1
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      1,
       2,
       3
     ]
@@ -75,6 +96,8 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
+      0,
+      1,
       2,
       3
     ]
@@ -83,6 +106,8 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
+      0,
+      1,
       2,
       3
     ]
@@ -91,6 +116,7 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
+      1,
       2,
       3
     ]
@@ -99,6 +125,50 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
       2,
       3
     ]
@@ -107,6 +177,8 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
+      0,
+      1,
       2,
       3
     ]
@@ -115,7 +187,25 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      1,
       3
     ]
   },
@@ -131,6 +221,40 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      1,
+      2
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
       2,
       3
     ]
@@ -139,6 +263,50 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      2
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      1
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
       2,
       3
     ]
@@ -147,104 +315,15 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
     ]
   },
   {
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
+      0,
+      1,
+      2
     ]
   },
   {
@@ -259,94 +338,67 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
     ]
   },
   {
     "Type": 4,
+    "Desciption": "Boss 1",
+    "RoomExits": [
+      1
+    ]
+  },
+  {
+    "Type": 1,
     "Desciption": "",
     "RoomExits": [
+      0,
+      3
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
       2,
       3
     ]
@@ -363,14 +415,34 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
     ]
   },
   {
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
+      0,
+      1
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
       2,
       3
     ]
@@ -387,70 +459,22 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
     ]
   },
   {
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
+      0,
+      1
     ]
   },
   {
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
+      0,
+      1,
       2,
       3
     ]
@@ -467,70 +491,36 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
     ]
   },
   {
-    "Type": 1,
-    "Desciption": "",
+    "Type": 4,
+    "Desciption": "Boss 2",
     "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
+      2
     ]
   },
   {
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
     ]
   },
   {
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
+      0,
+      1,
+      2
     ]
   },
   {
     "Type": 2,
-    "Desciption": "",
+    "Desciption": "Village 2",
     "RoomExits": [
+      0,
+      1,
       2,
       3
     ]
@@ -539,6 +529,29 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
+      3
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
       2,
       3
     ]
@@ -547,7 +560,21 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      1,
       3
     ]
   },
@@ -555,7 +582,8 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
+      0,
+      1,
       3
     ]
   },
@@ -563,7 +591,7 @@
     "Type": 1,
     "Desciption": "",
     "RoomExits": [
-      2,
+      0,
       3
     ]
   },
@@ -571,79 +599,35 @@
     "Type": 0,
     "Desciption": "",
     "RoomExits": [
-      2,
+    ]
+  },
+  {
+    "Type": 0,
+    "Desciption": "",
+    "RoomExits": [
+    ]
+  },
+  {
+    "Type": 1,
+    "Desciption": "",
+    "RoomExits": [
+      0,
+      1
+    ]
+  },
+  {
+    "Type": 3,
+    "Desciption": "Final Quest",
+    "RoomExits": [
+      0,
+      1,
       3
     ]
   },
   {
     "Type": 4,
-    "Desciption": "",
+    "Desciption": "Final Boss",
     "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 0,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 1,
-    "Desciption": "",
-    "RoomExits": [
-      2,
-      3
-    ]
-  },
-  {
-    "Type": 4,
-    "Desciption": "",
-    "RoomExits": [
-      2,
       3
     ]
   }
