@@ -13,10 +13,13 @@ public class Input
 
     public int showAndPickAnItem(List<string> menuOptions)
     {
+        cp.WriteLnYellow("\n----------Choices-----------");
         for (int i = 0; i < menuOptions.Count; i++)
         {
             cp.WriteLnYellow($"{i + 1}. {menuOptions[i]}");
         }
+        cp.WriteLnYellow("----------------------------");
+
 
         int? choice = null;
 
@@ -41,6 +44,7 @@ public class Input
             }
         }
 
+        Console.Clear();
         return choice.Value - 1;
     }
 }

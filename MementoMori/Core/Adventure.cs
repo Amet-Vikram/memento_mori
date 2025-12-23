@@ -21,12 +21,13 @@ public class Adventure
     {
         this.player = player;
         map = loadedMap;
-        populateMap();
+        //populateMap();
     }
 
     ColorPal cp = new ColorPal();
     RNGUtils rngUtils = new RNGUtils();
     Input input = new Input();
+    ChoiceUtil choiceUtil = new ChoiceUtil();
 
     Player player;
     int gridSize = 9;
@@ -39,6 +40,7 @@ public class Adventure
     Room[,] map;
 
     // Adventure actions
+    List<string> adventureChoices = new List<string>();
 
     public void drawMap(int playerX, int playerY)
     {
@@ -125,24 +127,24 @@ public class Adventure
         cp.WriteBlue("P");
     }
 
-    void populateMap()
-    {
-        //// TODO: Parse the JSON map
-        //for (int row = 0; row < gridSize; row++)
-        //{
-        //    for (int col = 0; col < gridSize; col++)
-        //    {
-        //        int index = rngUtils.generateRNG(3, 0);
-        //        List<Directions> exits = [Directions.South, Directions.West];
-        //        map[row, col] = new WildernessRoom((RoomType)index, exits, "");
-        //        //Console.WriteLine($"{map[row, col].Type} & {index}");
-        //    }
-        //}
+    //void populateMap()
+    //{
+    //    //// TODO: Parse the JSON map
+    //    //for (int row = 0; row < gridSize; row++)
+    //    //{
+    //    //    for (int col = 0; col < gridSize; col++)
+    //    //    {
+    //    //        int index = rngUtils.generateRNG(3, 0);
+    //    //        List<Directions> exits = [Directions.South, Directions.West];
+    //    //        map[row, col] = new WildernessRoom((RoomType)index, exits, "");
+    //    //        //Console.WriteLine($"{map[row, col].Type} & {index}");
+    //    //    }
+    //    //}
 
-        MapGenerator mapGenerator = new MapGenerator();
+    //    MapGenerator mapGenerator = new MapGenerator();
 
-        map = mapGenerator.generateGridMap();
-    }
+    //    map = mapGenerator.generateGridMap();
+    //}
 
     public void saveGame()
     {
@@ -164,7 +166,7 @@ public class Adventure
 
     public void enterAdventureLoop(Room? lastRoom)
     {
-        Room currentRoom = lastRoom ?? map[gridSize, gridSize];
+        Room currentRoom = lastRoom ?? map[0, 0];
         // Start Adventure Loop
         // Adventrure loop ends when: 1. Player dies 2. Reaches Map end (defeating the boss)
 
@@ -173,7 +175,7 @@ public class Adventure
         // 2. Lurk (Wait for an enemey to show up)
         // 3. Rest (Increase bit of health if conditions are met, they can get ambused too)
         // 4. Open Map (prints the map with legend)
-        // 5. Interact
+        // 5. Interact (derived from the room)
         // 5.1 Talk (if there is a traveller around to exchange info)
         // 5.2 Buy Stuff at village...
         bool isPlayerExploring = true;
@@ -182,9 +184,15 @@ public class Adventure
         {
             //1. Draw Room
             currentRoom.draw();
-            isPlayerExploring = false;
 
             //2. Show Player Options
+            showAvailableRoomChoices(currentRoom);
+            isPlayerExploring = false;
         }
+    }
+
+    void showAvailableRoomChoices(Room room)
+    {
+        input.showAndPickAnItem(choiceUtil.adventureChoices);
     }
 }
