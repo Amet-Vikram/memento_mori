@@ -1,4 +1,5 @@
 ﻿
+using System;
 using System.Text.Json.Serialization;
 
 public enum Directions
@@ -40,7 +41,7 @@ public class Adventure
     Room[,] map;
 
     // Adventure actions
-    List<string> adventureChoices = new List<string>();
+    List<string> availableChoices = [];
 
     public void drawMap(int playerX, int playerY)
     {
@@ -182,17 +183,54 @@ public class Adventure
 
         while (isPlayerExploring)
         {
-            //1. Draw Room
+            // 0. Populate Choices
+            populateRoomChoices(currentRoom);
+            // 1. Draw Room
             currentRoom.draw();
 
-            //2. Show Player Options
-            showAvailableRoomChoices(currentRoom);
-            isPlayerExploring = false;
+            // 2. Show Player Options
+            int playerChoiceIndex = input.showAndPickAnItem(availableChoices, false);
+
+            if (availableChoices[playerChoiceIndex] == choiceUtil.sMove)
+            {
+                List<string> exits = currentRoom.RoomExits.ConvertAll(f => f.ToString()); ;
+                int playerDirectionIndex = input.showAndPickAnItem(exits);
+
+                // Update Current Room
+                currentRoom = updateCurrentLocation(currentRoom.RoomExits[playerDirectionIndex], currentRoom);
+            }
+
+            if (availableChoices[playerChoiceIndex] == choiceUtil.sRest)
+            {
+                isPlayerExploring = false;
+            }
         }
     }
 
-    void showAvailableRoomChoices(Room room)
+    void populateRoomChoices(Room room)
     {
-        input.showAndPickAnItem(choiceUtil.adventureChoices);
+        availableChoices = choiceUtil.adventureChoices;
+
+        // Depending on the rooms the choices will change.
+    }
+
+    Room updateCurrentLocation(Directions direction, Room currentRoom)
+    {
+        int y = currentRoom.Position % GridSize;
+        int x = currentRoom.Position / GridSize;
+
+        switch (direction)
+        {
+            case Directions.North:
+                x--; break;
+            case Directions.South:
+                x++; break;
+            case Directions.East:
+                y++; break;
+            case Directions.West:
+                y--; break;
+        }
+
+        return map[x, y];
     }
 }

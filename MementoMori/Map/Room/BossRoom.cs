@@ -1,6 +1,6 @@
 ﻿public class BossRoom : Room
 {
-    public BossRoom(RoomType type, List<Directions> roomExits, string description) : base(type, roomExits, description)
+    public BossRoom(int position, RoomType type, List<Directions> roomExits, string description) : base(position, type, roomExits, description)
     {
     }
 

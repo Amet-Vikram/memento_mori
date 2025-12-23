@@ -11,7 +11,7 @@ public class Input
     ColorPal cp = new ColorPal();
 
 
-    public int showAndPickAnItem(List<string> menuOptions)
+    public int showAndPickAnItem(List<string> menuOptions, bool clearConsole = true)
     {
         cp.WriteLnYellow("\n----------Choices-----------");
         for (int i = 0; i < menuOptions.Count; i++)
@@ -44,7 +44,10 @@ public class Input
             }
         }
 
-        Console.Clear();
+        if (clearConsole)
+        {
+            Console.Clear();
+        }
         return choice.Value - 1;
     }
 }

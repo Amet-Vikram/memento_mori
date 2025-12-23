@@ -1,6 +1,6 @@
 ﻿public class VillageRoom : Room
 {
-    public VillageRoom(RoomType type, List<Directions> roomExits, string description) : base(type, roomExits, description)
+    public VillageRoom(int position, RoomType type, List<Directions> roomExits, string description) : base(position, type, roomExits, description)
     {
     }
 

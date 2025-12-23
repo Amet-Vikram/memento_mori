@@ -12,6 +12,7 @@ public enum RoomType
 
 public class Room
 {
+    int position;
     RoomType type;
     List<Directions> roomExits;
     string description;
@@ -40,10 +41,18 @@ public class Room
         set { roomExits = value; }
     }
 
+    [JsonInclude]
+    public int Position
+    {
+        get { return position; }
+        set { position = value; }
+    }
+
     public Room() { }
 
-    public Room(RoomType type, List<Directions> roomExits, string description)
+    public Room(int position,RoomType type, List<Directions> roomExits, string description)
     {
+        this.position = position;
         this.type = type;
         this.roomExits = roomExits;
         this.description = description;
@@ -71,7 +80,7 @@ public class Room
         bool hasEast = roomExits.Contains(Directions.East);
         bool hasWest = roomExits.Contains(Directions.West);
         string layerOne = (hasWest ? " / " : "| |") + "                        " + (hasEast ? " \\ " : "| |");
-        string layerTwo = (hasWest ? "   " : "| |") + "                        " + (hasEast ? "   " : "| |"); ;
+        string layerTwo = (hasWest ? "   " : "| |") + $"           {position}             " + (hasEast ? "   " : "| |"); ;
         string layerThree = (hasWest ? " \\ " : "| |") + "                        " + (hasEast ? " / " : "| |");
         cp.WriteLnWhite("   | |                        | |\r\n   | |                        | |\r\n   | |                        | |");
         cp.WriteLnWhite($"   {layerOne}");
