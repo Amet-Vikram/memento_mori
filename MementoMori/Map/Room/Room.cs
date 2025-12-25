@@ -50,6 +50,14 @@ public class Room
 
     public Room() { }
 
+    protected Room(Room other) 
+    {
+        this.position = other.position;
+        this.type = other.type;
+        this.roomExits = other.roomExits;
+        this.description = other.description;
+    }
+
     public Room(int position,RoomType type, List<Directions> roomExits, string description)
     {
         this.position = position;

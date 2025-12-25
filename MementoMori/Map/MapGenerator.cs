@@ -37,7 +37,23 @@ public class MapGenerator
             int y = index % GridSize;
             int x = index / GridSize;
 
-            map[x, y] = rooms[index];
+            switch (true)
+            {
+                case true when rooms[index].Type == RoomType.Wilderness:
+                    map[x, y] = new WildernessRoom(rooms[index]);
+                    break;
+                case true when rooms[index].Type == RoomType.Boss:
+                    map[x, y] = new BossRoom(rooms[index]);
+                    break;
+                case true when rooms[index].Type == RoomType.Village:
+                    map[x, y] = new VillageRoom(rooms[index]);
+                    break;
+                default:
+                    map[x, y] = rooms[index];
+                    break;
+            }
+
+            //map[x, y] = rooms[index];
         }
 
         return map;

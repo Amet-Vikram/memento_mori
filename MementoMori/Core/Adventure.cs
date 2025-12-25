@@ -198,6 +198,8 @@ public class Adventure
 
                 // Update Current Room
                 currentRoom = updateCurrentLocation(currentRoom.RoomExits[playerDirectionIndex], currentRoom);
+
+                // did the player encounter any enemy
             }
 
             if (availableChoices[playerChoiceIndex] == choiceUtil.sRest)
