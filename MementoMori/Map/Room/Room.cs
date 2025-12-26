@@ -29,7 +29,7 @@ public class Room
     }
 
     [JsonInclude]
-    public string Desciption
+    public string Description
     {
         get { return description; }
         set { description = value; }
@@ -74,6 +74,7 @@ public class Room
         drawArea();
         // Draw Floor
         drawFloor();
+        cp.WriteLnWhite($"Room {Position}\n{Description}");
     }
 
     protected void drawRoof()
@@ -88,7 +89,7 @@ public class Room
         bool hasEast = roomExits.Contains(Directions.East);
         bool hasWest = roomExits.Contains(Directions.West);
         string layerOne = (hasWest ? " / " : "| |") + "                        " + (hasEast ? " \\ " : "| |");
-        string layerTwo = (hasWest ? "   " : "| |") + $"           {position}             " + (hasEast ? "   " : "| |"); ;
+        string layerTwo = (hasWest ? "   " : "| |") + $"                        " + (hasEast ? "   " : "| |"); ;
         string layerThree = (hasWest ? " \\ " : "| |") + "                        " + (hasEast ? " / " : "| |");
         cp.WriteLnWhite("   | |                        | |\r\n   | |                        | |\r\n   | |                        | |");
         cp.WriteLnWhite($"   {layerOne}");
@@ -102,6 +103,11 @@ public class Room
         cp.WriteLnWhite(roomExits.Contains(Directions.South)
     ? "   | |__________    __________| |\r\n   |____________\\  /____________|"
     : "   | |________________________| |\r\n   |____________________________|");
+    }
+
+    protected void drawDescription() 
+    {
+        cp.AnimateTypedOut($"Room {Position}\n{Description}", ConsoleColor.DarkYellow);
     }
 
     /*

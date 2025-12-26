@@ -20,8 +20,8 @@ public class Game
 
         // Adventure Loop
         //Room[,] savedMap = new Room[9, 9]; // Load Saved state here
-        int playerX = 8;
-        int playerY = 8;
+        int playerX = 0;
+        int playerY = 0;
 
         MapGenerator mapGenerator = new MapGenerator();
         Room[,] savedMap = mapGenerator.generateGridMap();

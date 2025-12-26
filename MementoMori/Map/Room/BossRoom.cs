@@ -11,7 +11,7 @@
         drawRoof();
         DrawArea();
         drawFloor();
-        cp.WriteLnRed("        This is a Boss room");
+        drawDescription();
     }
 
     void DrawArea()
@@ -21,7 +21,7 @@
         bool hasEast = RoomExits.Contains(Directions.East);
         bool hasWest = RoomExits.Contains(Directions.West);
         string layerOne = (hasWest ? " / " : "| |") + mapAsset2 + (hasEast ? " \\ " : "| |");
-        string layerTwo = (hasWest ? "   " : "| |") + $"           {Position}             " + (hasEast ? "   " : "| |"); ;
+        string layerTwo = (hasWest ? "   " : "| |") + $"                        " + (hasEast ? "   " : "| |"); ;
         string layerThree = (hasWest ? " \\ " : "| |") + mapAsset2 + (hasEast ? " / " : "| |");
         cp.WriteLnWhite($"   | |{mapAsset}| |\r\n   | |{mapAsset}| |\r\n   | |{mapAsset}| |");
         cp.WriteLnWhite($"   {layerOne}");

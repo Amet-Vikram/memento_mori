@@ -101,4 +101,18 @@
         }
 
     }
+
+    public void AnimateTypedOut(string text, ConsoleColor? color = null)
+    {
+        Console.ForegroundColor = color ?? ConsoleColor.White;
+
+        foreach (var character in text)
+        {
+            Console.Write(character);
+            Thread.Sleep(30);
+        }
+        Console.WriteLine();
+        //Console.ReadLine();
+        Console.ForegroundColor = defaultColor;
+    }
 }
