@@ -74,7 +74,7 @@ public class Room
         drawArea();
         // Draw Floor
         drawFloor();
-        cp.WriteLnWhite($"Room {Position}\n{Description}");
+        drawDescription();
     }
 
     protected void drawRoof()

@@ -20,12 +20,14 @@ public class Game
 
         // Adventure Loop
         //Room[,] savedMap = new Room[9, 9]; // Load Saved state here
-        int playerX = 0;
-        int playerY = 0;
+        //int playerX = 8;
+        //int playerY = 6;
+        int gridSize = 9;
+        int playerPosition = 79;
 
         MapGenerator mapGenerator = new MapGenerator();
-        Room[,] savedMap = mapGenerator.generateGridMap();
-        Adventure adventure = new Adventure(loadedMap: savedMap, player: player);
+        Room[,] savedMap = mapGenerator.generateGridMap(gridSize);
+        Adventure adventure = new Adventure(loadedMap: savedMap, player: player, size: gridSize, playerPosition: playerPosition);
 
         //// Draw the Map with player Position
         //adventure.drawMap(4, 5);
@@ -35,7 +37,7 @@ public class Game
 
         //List<Directions> exits = [Directions.South, Directions.West];
         //Room lastRoom = new WildernessRoom((RoomType)1, exits, "");
-        adventure.enterAdventureLoop(lastRoom: savedMap[playerX, playerY]);
+        adventure.enterAdventureLoop();
 
         // Room Design
         //List<Directions> exits = [Directions.North, Directions.East];

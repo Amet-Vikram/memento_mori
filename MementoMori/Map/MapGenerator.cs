@@ -4,10 +4,9 @@ using System.Text.Json.Serialization;
 // Map.json generated using https://riskylab.com/tilemap/
 public class MapGenerator
 {
-    static int GridSize = 9;
     //string path = @"../../../Map.json";
-    string loadPathJSON = @"../../../Room_List.json";
-    string savePath = @"../../../Saved_Map.json";
+    string loadMapDataPath = @"../../../Room_List.json";
+    string saveMapDataPath = @"../../../Saved_Map.json";
 
     // Create our serialization options
     JsonSerializerOptions enumStringOptions = new JsonSerializerOptions { WriteIndented = true };
@@ -19,23 +18,17 @@ public class MapGenerator
         enumStringOptions.Converters.Add(new JsonNumberEnumConverter<Directions>());
     }
 
-    public Room[,] generateGridMap()
+    public Room[,] generateGridMap(int gridSize)
     {
 
-        List<Room>? rooms = readMapRoomsFromSaveFile();
-
-        if (rooms == null)
-        {
-            throw new Exception("Empty Map.json file");
-        }
-
-        Room[,] map = new Room[GridSize, GridSize];
+        List<Room>? rooms = readMapRoomsFromSaveFile() ?? throw new Exception("Empty Map.json file");
+        Room[,] map = new Room[gridSize, gridSize];
 
         for (int index = 0; index < rooms.Count; index++)
         {
             // Calculate x, y from index
-            int y = index % GridSize;
-            int x = index / GridSize;
+            int y = index % gridSize;
+            int x = index / gridSize;
 
             switch (true)
             {
@@ -93,7 +86,7 @@ public class MapGenerator
     {
 
         // Read the JSON file
-        string jsonString = File.ReadAllText(loadPathJSON).Trim();
+        string jsonString = File.ReadAllText(loadMapDataPath).Trim();
 
         // Deserialize List of Rooms
         List<Room> roomList = JsonSerializer.Deserialize<List<Room>>(jsonString, enumStringOptions);
@@ -123,11 +116,11 @@ public class MapGenerator
     //    return RoomType.Empty;
     //}
 
-    public void saveMap(List<Room> content)
+    public void saveMapData(MapData content)
     {
         var json = JsonSerializer.Serialize(content, enumStringOptions);
-        File.WriteAllText(savePath, json);
-        Console.WriteLine($"Path: {savePath}");
+        File.WriteAllText(saveMapDataPath, json);
+        Console.WriteLine($"Path: {saveMapDataPath}");
     }
 }
 

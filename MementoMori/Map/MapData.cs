@@ -2,39 +2,51 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-public class MapData 
+public class MapData
 {
     int lastPlayerPosition;
-    int mapCellCount;
+    int mapSquareSize;
     List<Room> rooms;
 
+    /// <summary>
+    ///  Empty constructor for serialization
+    /// </summary>
     public MapData() { }
 
     public MapData(int playerPostion, List<Room> roomList, int mapCellCount)
     {
         this.lastPlayerPosition = playerPostion;
         this.rooms = roomList;
-        this.mapCellCount = mapCellCount;
+        this.mapSquareSize = mapCellCount;
     }
 
     [JsonInclude]
-    public List<Room> Rooms 
+    public List<Room> Rooms
     {
         get { return rooms; }
+        set { rooms = value; }
     }
 
     [JsonInclude]
-    public int CellCount { get { return mapCellCount; } }
-
-    [JsonInclude]
-    public int PlayerPosition { get { return lastPlayerPosition; } }
-
-    public Coordinate getSavedCoordinates()
+    public int Size
     {
-        int gridSize = (int)Math.Sqrt(mapCellCount);
-        int x = lastPlayerPosition % gridSize;
-        int y = lastPlayerPosition / gridSize;
-
-        return new Coordinate(x, y);
+        get { return mapSquareSize; }
+        set { mapSquareSize = value; }
     }
+
+    [JsonInclude]
+    public int PlayerPosition
+    {
+        get { return lastPlayerPosition; }
+        set { lastPlayerPosition = value; }
+    }
+
+    //public Coordinate getSavedCoordinates()
+    //{
+    //    int gridSize = (int)Math.Sqrt(mapCellCount);
+    //    int x = lastPlayerPosition % gridSize;
+    //    int y = lastPlayerPosition / gridSize;
+
+    //    return new Coordinate(x, y);
+    //}
 }

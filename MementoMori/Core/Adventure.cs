@@ -18,20 +18,22 @@ public enum AdventureResult
 
 public class Adventure
 {
-    public Adventure(Room[,] loadedMap, Player player)
+    public Adventure(Room[,] loadedMap, Player player, int size, int playerPosition)
     {
         this.player = player;
         map = loadedMap;
+        gridSize = size;
+        this.playerPosition = playerPosition;
         //populateMap();
     }
 
     ColorPal cp = new ColorPal();
-    RNGUtils rngUtils = new RNGUtils();
     Input input = new Input();
     ChoiceUtil choiceUtil = new ChoiceUtil();
 
     Player player;
     int gridSize = 9;
+    int playerPosition;
 
     public int GridSize
     {
@@ -149,9 +151,11 @@ public class Adventure
 
     public void saveGame()
     {
-
+        MapData mapData = new MapData();
         List<Room> jsonList = new List<Room>();
         MapGenerator mapGenerator = new MapGenerator();
+
+        // Populate list with current grid instance
         for (int i = 0; i < GridSize; i++)
         {
             for (int j = 0; j < GridSize; j++)
@@ -160,14 +164,21 @@ public class Adventure
             }
         }
 
+        // set the object fields
+        mapData.PlayerPosition = playerPosition;
+        mapData.Rooms = jsonList;
+        mapData.Size = GridSize;
+
         //string combinedString = string.Join(",", jsonList.ToArray());
         //mapGenerator.saveMap(combinedString);
-        mapGenerator.saveMap(jsonList);
+        mapGenerator.saveMapData(mapData);
     }
 
-    public void enterAdventureLoop(Room? lastRoom)
+    public void enterAdventureLoop()
     {
-        Room currentRoom = lastRoom ?? map[0, 0];
+        int playerX = calculatePlayerX(playerPosition);
+        int playerY = calculatePlayerY(playerPosition);
+        Room currentRoom = map[playerX, playerY];
         // Start Adventure Loop
         // Adventrure loop ends when: 1. Player dies 2. Reaches Map end (defeating the boss)
 
@@ -179,6 +190,7 @@ public class Adventure
         // 5. Interact (derived from the room)
         // 5.1 Talk (if there is a traveller around to exchange info)
         // 5.2 Buy Stuff at village...
+        // 6 Save and Quit
         bool isPlayerExploring = true;
 
         while (isPlayerExploring)
@@ -200,10 +212,14 @@ public class Adventure
                 currentRoom = updateCurrentLocation(currentRoom.RoomExits[playerDirectionIndex], currentRoom);
 
                 // did the player encounter any enemy
+
+                // update the player position
+                playerPosition = currentRoom.Position;
             }
 
-            if (availableChoices[playerChoiceIndex] == choiceUtil.sRest)
+            if (availableChoices[playerChoiceIndex] == choiceUtil.sQuitToMenu)
             {
+                saveGame();
                 isPlayerExploring = false;
             }
         }
@@ -218,8 +234,8 @@ public class Adventure
 
     Room updateCurrentLocation(Directions direction, Room currentRoom)
     {
-        int y = currentRoom.Position % GridSize;
-        int x = currentRoom.Position / GridSize;
+        int y = calculatePlayerY(currentRoom.Position);
+        int x = calculatePlayerX(currentRoom.Position);
 
         switch (direction)
         {
@@ -235,4 +251,7 @@ public class Adventure
 
         return map[x, y];
     }
+
+    int calculatePlayerY(int position) => position % GridSize;
+    int calculatePlayerX(int position) => position / GridSize;
 }

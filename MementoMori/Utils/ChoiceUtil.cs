@@ -23,6 +23,7 @@
     public string sInteract = "Interact";
     public string sTalk = "Talk";
     public string sBuy = "Buy Stuff";
+    public string sQuitToMenu = "Save and exit";
 
 
     // Available items during combat
@@ -45,7 +46,7 @@
     {
         gestureChoices.AddRange([sRock, sPaper, sScissors]);
         contingencyChoices.AddRange([sPunish, sUseItem]);
-        adventureChoices.AddRange([sMove, sLurk, sRest, sViewMap, sInteract]);
+        adventureChoices.AddRange([sMove, sLurk, sRest, sViewMap, sInteract, sQuitToMenu]);
         directionChoices.AddRange(Enum.GetValues(typeof(Directions)).Cast<Directions>());
     }
 }
