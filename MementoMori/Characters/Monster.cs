@@ -2,22 +2,51 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 public class Monster : Entity
 {
     RNGUtils rng = new RNGUtils();
+    int id;
+    List<string?> monsterDrops = new List<string?>();
+    public Monster() { }
 
-    //int mHealthMax = 101, mHealthMin = 50;
-    //int mAttackMax = 11, mAttackMin = 5;
-    public Monster(string Name)
+    public Monster(int id)
     {
-        this.Name = Name;
-        setHealth(100);
-        setAttack(5);
+        this.id = id;
     }
 
+    [JsonInclude]
+    public int Health
+    {
+        get { return getHealth(); }
+        set { setHealth(value); }
+    }
+
+    [JsonInclude]
+    public int Attack
+    {
+        get { return getAttack(); }
+        set { setAttack(value); }
+    }
+
+    [JsonInclude]
     public string Name { get; set; }
+
+    [JsonInclude]
+    public List<string?> MonsterDrops
+    {
+        get { return monsterDrops; }
+        set { monsterDrops = value; }
+    }
+
+    [JsonInclude]
+    public int Id
+    {
+        get { return id; }
+        set { id = value; }
+    }
 
     public string getMonsterStats()
     {
@@ -37,6 +66,12 @@ public class Monster : Entity
             return;
         }
         setHealth(getHealth() - damage);
+    }
+
+    public string? salvage()
+    {
+        int randomIndex = rng.generateRNG(Min: 0, Max: monsterDrops.Count - 1);
+        return monsterDrops[randomIndex];
     }
 }
 

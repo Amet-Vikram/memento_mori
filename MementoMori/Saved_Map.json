@@ -11,7 +11,7 @@
     },
     {
       "Type": 1,
-      "Description": "A narrow beach stretches along the island\u0027s edge, with tide pools teeming with strange, luminescent creatures. The ocean spray carries an unusual sweet scent.",
+      "Description": "A narrow beach stretches along the island's edge, with tide pools teeming with strange, luminescent creatures. The ocean spray carries an unusual sweet scent.",
       "RoomExits": [
         2,
         3
@@ -35,7 +35,7 @@
     },
     {
       "Type": 2,
-      "Description": "A small fishing village clings to the coastline, its buildings constructed from driftwood and salvaged ship parts. The locals eye you warily, clearly unaccustomed to outsiders. An old sailor at the dock might know something about the island\u0027s secrets.",
+      "Description": "A small fishing village clings to the coastline, its buildings constructed from driftwood and salvaged ship parts. The locals eye you warily, clearly unaccustomed to outsiders. An old sailor at the dock might know something about the island's secrets.",
       "RoomExits": [
         2,
         3
@@ -59,7 +59,7 @@
     },
     {
       "Type": 1,
-      "Description": "A freshwater stream cuts through the landscape, flowing from the island\u0027s interior toward the sea. Strange fish with iridescent scales swim against the current.",
+      "Description": "A freshwater stream cuts through the landscape, flowing from the island's interior toward the sea. Strange fish with iridescent scales swim against the current.",
       "RoomExits": [
         1,
         3
@@ -68,7 +68,7 @@
     },
     {
       "Type": 3,
-      "Description": "An ancient lighthouse stands abandoned, its windows dark and broken. Inside, a weathered journal speaks of ships drawn to the island by an unnatural force. The final entry mentions something that must be found \u0027where the island\u0027s heart beats.\u0027",
+      "Description": "An ancient lighthouse stands abandoned, its windows dark and broken. Inside, a weathered journal speaks of ships drawn to the island by an unnatural force. The final entry mentions something that must be found 'where the island's heart beats.'",
       "RoomExits": [
         3
       ],
@@ -85,7 +85,7 @@
     },
     {
       "Type": 1,
-      "Description": "Mangrove roots create a natural maze at the water\u0027s edge. Small crabs scuttle between the roots, and the mud squelches beneath your feet.",
+      "Description": "Mangrove roots create a natural maze at the water's edge. Small crabs scuttle between the roots, and the mud squelches beneath your feet.",
       "RoomExits": [
         0,
         1,
@@ -116,7 +116,7 @@
     },
     {
       "Type": 1,
-      "Description": "Ancient stone markers dot this clearing, covered in moss and carved with the same symbols you\u0027ve seen elsewhere on the island.",
+      "Description": "Ancient stone markers dot this clearing, covered in moss and carved with the same symbols you've seen elsewhere on the island.",
       "RoomExits": [
         0,
         1,
@@ -232,7 +232,7 @@
     },
     {
       "Type": 1,
-      "Description": "Enormous tree roots create a natural archway here. Beyond them, the path continues deeper into the island\u0027s mysterious interior.",
+      "Description": "Enormous tree roots create a natural archway here. Beyond them, the path continues deeper into the island's mysterious interior.",
       "RoomExits": [
         2,
         3
@@ -374,7 +374,7 @@
     },
     {
       "Type": 4,
-      "Description": "A corrupted shrine stands in a clearing where the trees have died and the ground is scorched black. At its center, a monstrous creature born of the island\u0027s curse guards an ancient seal. Its form shifts between flesh and shadow, and its roar shakes the very earth.",
+      "Description": "A corrupted shrine stands in a clearing where the trees have died and the ground is scorched black. At its center, a monstrous creature born of the island's curse guards an ancient seal. Its form shifts between flesh and shadow, and its roar shakes the very earth.",
       "RoomExits": [
         1
       ],
@@ -432,7 +432,7 @@
     },
     {
       "Type": 1,
-      "Description": "The ground is littered with shells, some mundane, others unlike anything you\u0027ve seen before - spiral patterns that seem to shift when you\u0027re not looking directly at them.",
+      "Description": "The ground is littered with shells, some mundane, others unlike anything you've seen before - spiral patterns that seem to shift when you're not looking directly at them.",
       "RoomExits": [
         0,
         1,
@@ -470,7 +470,7 @@
     },
     {
       "Type": 1,
-      "Description": "The path leads through a tunnel of vegetation so dense it\u0027s almost like being underwater. Strange sounds echo from deeper in the jungle.",
+      "Description": "The path leads through a tunnel of vegetation so dense it's almost like being underwater. Strange sounds echo from deeper in the jungle.",
       "RoomExits": [
         0,
         1
@@ -479,7 +479,7 @@
     },
     {
       "Type": 1,
-      "Description": "A depression in the land has filled with rainwater, creating a murky pond. The water\u0027s surface ripples though there\u0027s no wind.",
+      "Description": "A depression in the land has filled with rainwater, creating a murky pond. The water's surface ripples though there's no wind.",
       "RoomExits": [
         0,
         1,
@@ -564,7 +564,7 @@
     },
     {
       "Type": 2,
-      "Description": "A hidden sanctuary built into the island\u0027s cliffs serves as a refuge for those who\u0027ve learned to survive here. The inhabitants are descendants of shipwreck survivors from many nations, and they speak of the island\u0027s power in hushed tones. Their elder possesses knowledge crucial to understanding this place.",
+      "Description": "A hidden sanctuary built into the island's cliffs serves as a refuge for those who've learned to survive here. The inhabitants are descendants of shipwreck survivors from many nations, and they speak of the island's power in hushed tones. Their elder possesses knowledge crucial to understanding this place.",
       "RoomExits": [
         0,
         1,
@@ -633,7 +633,7 @@
     },
     {
       "Type": 1,
-      "Description": "The peak of a small mountain provides a commanding view of the entire island. From here, you can see patterns in the landscape that weren\u0027t visible from below.",
+      "Description": "The peak of a small mountain provides a commanding view of the entire island. From here, you can see patterns in the landscape that weren't visible from below.",
       "RoomExits": [
         0,
         1,
@@ -673,7 +673,7 @@
     },
     {
       "Type": 3,
-      "Description": "At the island\u0027s heart stands a temple of black stone, half-submerged in the earth as if sinking. Its entrance is carved with scenes of ships being drawn to the island throughout history. This is the source - where the island\u0027s consciousness dwells. Your final answers lie within.",
+      "Description": "At the island's heart stands a temple of black stone, half-submerged in the earth as if sinking. Its entrance is carved with scenes of ships being drawn to the island throughout history. This is the source - where the island's consciousness dwells. Your final answers lie within.",
       "RoomExits": [
         0,
         1,
@@ -683,7 +683,7 @@
     },
     {
       "Type": 4,
-      "Description": "The temple\u0027s inner chamber surrounds a pool of water that reflects no light. From its depths rises the island\u0027s guardian - an ancient entity that has lured ships here for millennia, feeding on their despair. It is neither living nor dead, a manifestation of the island\u0027s will made flesh. To escape this place, you must face what lurks in those dark waters.",
+      "Description": "The temple's inner chamber surrounds a pool of water that reflects no light. From its depths rises the island's guardian - an ancient entity that has lured ships here for millennia, feeding on their despair. It is neither living nor dead, a manifestation of the island's will made flesh. To escape this place, you must face what lurks in those dark waters.",
       "RoomExits": [
         3
       ],
@@ -691,5 +691,5 @@
     }
   ],
   "Size": 9,
-  "PlayerPosition": 79
+  "PlayerPosition": 4
 }

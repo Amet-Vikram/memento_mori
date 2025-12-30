@@ -9,7 +9,7 @@ public class Game
     ColorPal cp = new ColorPal();
 
     // MONSTER
-    Monster monster = new Monster("RADAHRR");
+    //Monster monster = new Monster("RADAHRR");
 
     // PLAYER
     Player player = new Player("Hero");
@@ -22,12 +22,21 @@ public class Game
         //Room[,] savedMap = new Room[9, 9]; // Load Saved state here
         //int playerX = 8;
         //int playerY = 6;
-        int gridSize = 9;
-        int playerPosition = 79;
+        //int gridSize = 9;
+        //int playerPosition = 79;
 
         MapGenerator mapGenerator = new MapGenerator();
-        Room[,] savedMap = mapGenerator.generateGridMap(gridSize);
-        Adventure adventure = new Adventure(loadedMap: savedMap, player: player, size: gridSize, playerPosition: playerPosition);
+
+        // if the player wants to resume a saved game
+        MapData? data = mapGenerator.readMapRoomsFromSaveFile();
+
+        if(data == null)
+        {
+            cp.WriteLnRed("NO SAVES FOUND");
+        }
+
+        Room[,] savedMap = mapGenerator.generateGridMap(data!);
+        Adventure adventure = new Adventure(loadedMap: savedMap, player: player, size: data!.Size, playerPosition: data!.PlayerPosition);
 
         //// Draw the Map with player Position
         //adventure.drawMap(4, 5);

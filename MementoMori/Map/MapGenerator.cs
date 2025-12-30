@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 public class MapGenerator
 {
     //string path = @"../../../Map.json";
-    string loadMapDataPath = @"../../../Room_List.json";
+    string newRoomListPath = @"../../../Room_List.json";
     string saveMapDataPath = @"../../../Saved_Map.json";
 
     // Create our serialization options
@@ -18,10 +18,11 @@ public class MapGenerator
         enumStringOptions.Converters.Add(new JsonNumberEnumConverter<Directions>());
     }
 
-    public Room[,] generateGridMap(int gridSize)
+    public Room[,] generateGridMap(MapData mapData)
     {
-
-        List<Room>? rooms = readMapRoomsFromSaveFile() ?? throw new Exception("Empty Map.json file");
+        //MapData? mapData = readMapRoomsFromSaveFile() ?? throw new Exception("Empty Map.json file");
+        int gridSize = mapData.Size;
+        List<Room>? rooms = mapData.Rooms;
         Room[,] map = new Room[gridSize, gridSize];
 
         for (int index = 0; index < rooms.Count; index++)
@@ -52,69 +53,23 @@ public class MapGenerator
         return map;
     }
 
-    //List<Room>? readMapRoomsFromFile()
-    //{
-    //    List<Room> roomList = new List<Room>();
-    //    // Read the JSON file
-
-    //    string jsonString = File.ReadAllText(path).Trim();
-    //    //string jsonString = File.ReadAllText(loadPathJSON).Trim();
-    //    List<Directions> exits = [Directions.South, Directions.West];
-
-    //    // Deserialize to MapData object
-    //    MapDataTemp mapData = JsonSerializer.Deserialize<MapDataTemp>(jsonString);
-
-
-
-    //    if (mapData == null || mapData.data == null)
-    //    {
-    //        Console.WriteLine("Failed to load map data.");
-    //        return null;
-    //    }
-
-    //    foreach (double cells in mapData.data)
-    //    {
-    //        RoomType roomType = DetermineRoomType(cells);
-
-    //        roomList.Add(new Room(type: roomType, description: "", roomExits: exits));
-    //    }
-
-    //    return roomList;
-    //}
-
-    List<Room>? readMapRoomsFromSaveFile()
+    public MapData? readMapRoomsFromSaveFile()
     {
 
         // Read the JSON file
-        string jsonString = File.ReadAllText(loadMapDataPath).Trim();
+        string jsonString = File.ReadAllText(saveMapDataPath).Trim();
 
         // Deserialize List of Rooms
-        List<Room> roomList = JsonSerializer.Deserialize<List<Room>>(jsonString, enumStringOptions);
+        MapData data = JsonSerializer.Deserialize<MapData>(jsonString, enumStringOptions);
 
-
-        if (roomList == null)
+        if (data == null)
         {
             Console.WriteLine("Failed to load map data.");
             return null;
         }
 
-        return roomList;
+        return data;
     }
-    //private RoomType DetermineRoomType(double value)
-    //{
-    //    if (value < 0)
-    //        return RoomType.Empty;
-    //    else if (value >= 1.0 && value < 2.0)
-    //        return RoomType.Village;
-    //    else if (value >= 2.0 && value < 3.0)
-    //        return RoomType.QuestRoom;
-    //    else if (value >= 3.0 && value < 5.0)
-    //        return RoomType.Wilderness;
-    //    else if (value >= 6.0)
-    //        return RoomType.Boss;
-
-    //    return RoomType.Empty;
-    //}
 
     public void saveMapData(MapData content)
     {
@@ -123,13 +78,3 @@ public class MapGenerator
         Console.WriteLine($"Path: {saveMapDataPath}");
     }
 }
-
-//public class MapDataTemp
-//{
-//    public List<double> data { get; set; }
-
-//    public string toJson(MapDataTemp data)
-//    {
-//        return JsonSerializer.Serialize(data);
-//    }
-//}

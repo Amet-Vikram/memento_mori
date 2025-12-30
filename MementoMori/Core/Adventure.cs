@@ -30,6 +30,7 @@ public class Adventure
     ColorPal cp = new ColorPal();
     Input input = new Input();
     ChoiceUtil choiceUtil = new ChoiceUtil();
+    RNGUtils rng = new RNGUtils();
 
     Player player;
     int gridSize = 9;
@@ -130,25 +131,6 @@ public class Adventure
         cp.WriteBlue("P");
     }
 
-    //void populateMap()
-    //{
-    //    //// TODO: Parse the JSON map
-    //    //for (int row = 0; row < gridSize; row++)
-    //    //{
-    //    //    for (int col = 0; col < gridSize; col++)
-    //    //    {
-    //    //        int index = rngUtils.generateRNG(3, 0);
-    //    //        List<Directions> exits = [Directions.South, Directions.West];
-    //    //        map[row, col] = new WildernessRoom((RoomType)index, exits, "");
-    //    //        //Console.WriteLine($"{map[row, col].Type} & {index}");
-    //    //    }
-    //    //}
-
-    //    MapGenerator mapGenerator = new MapGenerator();
-
-    //    map = mapGenerator.generateGridMap();
-    //}
-
     public void saveGame()
     {
         MapData mapData = new MapData();
@@ -212,6 +194,29 @@ public class Adventure
                 currentRoom = updateCurrentLocation(currentRoom.RoomExits[playerDirectionIndex], currentRoom);
 
                 // did the player encounter any enemy
+                List<Monster?> monsterList = new List<Monster?>();
+                Monster monster = new Monster(id: 1);
+                monster.Attack = 3;
+                monster.Health = 20;
+                monster.Name = "Crab";
+                monsterList.Add(monster);
+                monsterList.Add(null);
+                monsterList.Add(null);
+
+                Monster? encounteredEnemy = enemyEncounter(monsterList);
+
+                if (encounteredEnemy != null)
+                {
+                    Combat combat = new Combat(player, monster);
+                    CombatResult result = combat.enterCombatLoop();
+
+                    if (result == CombatResult.Lost)
+                    {
+                        cp.WriteLnRed("..... You Died.....");
+                        isPlayerExploring = false;
+                    }
+                }
+
 
                 // update the player position
                 playerPosition = currentRoom.Position;
@@ -254,4 +259,12 @@ public class Adventure
 
     int calculatePlayerY(int position) => position % GridSize;
     int calculatePlayerX(int position) => position / GridSize;
+
+    Monster? enemyEncounter(List<Monster?> enemyList)
+    {
+        if (enemyList.Count == 0) return null;
+
+        int randomIndex = rng.generateRNG(Min: 0, Max: enemyList.Count - 1);
+        return enemyList[randomIndex];
+    }
 }
