@@ -32,38 +32,39 @@ public class Combat
 
     GestureMatchResult resolveConflict() 
     {
-        Console.WriteLine("<=============>");
+        Console.WriteLine("<=======================================>");
         Console.WriteLine("Pick a gesture:");
-        int pGestureChoice = input.showAndPickAnItem(choiceUtil.gestureChoices);
+        int pGestureChoice = input.showAndPickAnItem(choiceUtil.gestureChoices, clearConsole: false);
 
         int mGestureChoice = monster.pickGesture();
 
         List<string> gestureChoices = choiceUtil.gestureChoices;
+        GestureMatchResult result = GestureMatchResult.Tie;
 
         // Match player's gesture with that of Monster's.
         // Print Choices
         printGestureDecisions(pGestureChoice, mGestureChoice);
 
-        if (gestureChoices[pGestureChoice] == gestureChoices[mGestureChoice]) return GestureMatchResult.Tie;
+        if (gestureChoices[pGestureChoice] == gestureChoices[mGestureChoice]) result = GestureMatchResult.Tie;
 
         if (gestureChoices[pGestureChoice] == choiceUtil.sRock)
         {
-            if (gestureChoices[mGestureChoice] == choiceUtil.sPaper) return GestureMatchResult.Lost;
-            return GestureMatchResult.Won;
+            if (gestureChoices[mGestureChoice] == choiceUtil.sPaper) result = GestureMatchResult.Lost;
+            result = GestureMatchResult.Won;
         }
         else if (gestureChoices[pGestureChoice] == choiceUtil.sPaper)
         {
-            if (gestureChoices[mGestureChoice] == choiceUtil.sScissors) return GestureMatchResult.Lost;
-            return GestureMatchResult.Won;
+            if (gestureChoices[mGestureChoice] == choiceUtil.sScissors) result = GestureMatchResult.Lost;
+            result = GestureMatchResult.Won;
         }
         else if (gestureChoices[pGestureChoice] == choiceUtil.sScissors)
         {
-            if (gestureChoices[mGestureChoice] == choiceUtil.sRock) return GestureMatchResult.Lost;
-            return GestureMatchResult.Won;
+            if (gestureChoices[mGestureChoice] == choiceUtil.sRock) result = GestureMatchResult.Lost;
+            result = GestureMatchResult.Won;
         }
-        Console.WriteLine("<=============>");
+        Console.WriteLine("\n<=======================================>");
 
-        return GestureMatchResult.Tie;
+        return result;
     }
 
     void resolveParry()
@@ -96,7 +97,7 @@ public class Combat
     void printGestureDecisions(int pGestureIndex, int mGestureIndex)
     {
         //cp.WriteLnRed("\n\n     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
-        cp.WriteGreen($"{choiceUtil.gestureChoices[pGestureIndex]} {Emoji.X} ");
+        cp.WriteGreen($"\n{choiceUtil.gestureChoices[pGestureIndex]} {Emoji.X} ");
         cp.PlayRollingSequence(color: null);
         cp.WriteGreen($"{   choiceUtil.gestureChoices[mGestureIndex]}\n");
         //cp.WriteLnRed("     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
@@ -106,10 +107,10 @@ public class Combat
     {
 
         bool didWin = false;
-        Console.WriteLine($"\n\nFight {monster.Name}\n\n");
         CombatResult combatResult = CombatResult.Lost;
         while (!didWin)
         {
+            Console.Clear();
             GestureMatchResult result = resolveConflict();
 
             switch (result)
@@ -118,21 +119,28 @@ public class Combat
                     int pAtkPoints = player.getAttack();
                     monster.takeDamage(pAtkPoints);
                     // Show on console
+                    cp.WriteLnGreen("Round Won.");
                     cp.WriteLnWhite($"\nYou Did {pAtkPoints} damage.");
-                    cp.WriteLnWhite($"Monster stats {monster.getMonsterStats()}\n");
+                    //cp.WriteLnWhite($"Monster stats {monster.getMonsterStats()}\n");
                     break;
                 case GestureMatchResult.Lost:
                     int mAtkPoints = monster.getAttack();
                     player.takeDamage(mAtkPoints);
                     // Show on console
-                    cp.WriteLnWhite($"\nYou took {mAtkPoints} damage");
-                    cp.WriteLnWhite($"Your stats {player.getPlayerStats()}\n");
+                    cp.WriteLnRed("\nRound Won.");
+                    cp.WriteLnWhite($"You took {mAtkPoints} damage");
+                    //cp.WriteLnWhite($"Your stats {player.getPlayerStats()}\n");
                     break;
                 case GestureMatchResult.Tie:
                     // Resolve Tie .. 
                     resolveParry();
                     break;
             }
+
+            cp.WriteLnWhite($"\nYour stats: \t{player.getPlayerStats()}\n");
+            cp.WriteLnWhite($"Monster stats: \t{monster.getMonsterStats()}\n");
+
+
 
             // Player Lost the combat;
             if (player.getHealth() < 0)
@@ -146,6 +154,9 @@ public class Combat
                 didWin = true;
                 combatResult = CombatResult.Won;
             }
+
+            cp.WriteLnGray("...Press any key to continue");
+            Console.ReadKey();
         }
 
         return combatResult;

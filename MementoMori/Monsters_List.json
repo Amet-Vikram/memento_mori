@@ -1,0 +1,172 @@
+[
+  {
+    "Health": 25,
+    "Attack": 4,
+    "Name": "Giant Coconut Crab",
+    "MonsterDrops": [
+      "Crab Shell",
+      null,
+      null
+    ],
+    "Id": 1
+  },
+  {
+    "Health": 45,
+    "Attack": 8,
+    "Name": "Saltwater Crocodile",
+    "MonsterDrops": [
+      "Crocodile Hide",
+      null,
+      null,
+      null
+    ],
+    "Id": 2
+  },
+  {
+    "Health": 35,
+    "Attack": 6,
+    "Name": "Wild Boar",
+    "MonsterDrops": [
+      "Boar Hide",
+      null,
+      null,
+      null
+    ],
+    "Id": 3
+  },
+  {
+    "Health": 30,
+    "Attack": 12,
+    "Name": "King Cobra",
+    "MonsterDrops": [
+      "Snake Skin",
+      null
+    ],
+    "Id": 4
+  },
+  {
+    "Health": 38,
+    "Attack": 6,
+    "Name": "Baboon",
+    "MonsterDrops": [
+      "Sharp Teeth",
+      null,
+      null,
+      null,
+      null
+    ],
+    "Id": 5
+  },
+  {
+    "Health": 15,
+    "Attack": 3,
+    "Name": "Vampire Bat",
+    "MonsterDrops": [
+      "Bat Wing",
+      null,
+      null
+    ],
+    "Id": 6
+  },
+  {
+    "Health": 22,
+    "Attack": 6,
+    "Name": "Giant Centipede",
+    "MonsterDrops": [
+      "Poison Sac",
+      "Mandible",
+      "Mandible",
+      "Mandible",
+      null,
+      null,
+      null,
+      null
+    ],
+    "Id": 7
+  },
+  {
+    "Health": 55,
+    "Attack": 9,
+    "Name": "Bull Shark",
+    "MonsterDrops": [
+      "Shark Meat",
+      null,
+      null,
+      null,
+      null
+    ],
+    "Id": 8
+  },
+  {
+    "Health": 48,
+    "Attack": 7,
+    "Name": "Giant Pacific Octopus",
+    "MonsterDrops": [
+      "Octopus Ink",
+      "Octopus Meat",
+      "Octopus Beak",
+      "Tentacle"
+    ],
+    "Id": 9
+  },
+  {
+    "Health": 65,
+    "Attack": 11,
+    "Name": "Reticulated Python",
+    "MonsterDrops": [
+      "Python Skin",
+      "Python Meat",
+      "Large Fang",
+      "Snake Vertebrae"
+    ],
+    "Id": 10
+  },
+  {
+    "Health": 80,
+    "Attack": 14,
+    "Name": "Komodo Dragon",
+    "MonsterDrops": [
+      "Dragon Hide",
+      "Dragon Tooth",
+      "Toxic Saliva",
+      "Komodo Claw"
+    ],
+    "Id": 11
+  },
+  {
+    "Health": 150,
+    "Attack": 18,
+    "Name": "Corrupted Guardian",
+    "MonsterDrops": [
+      "Cursed Heart",
+      "Shadow Essence",
+      "Guardian's Armor Fragment",
+      "Ancient Seal Fragment"
+    ],
+    "Id": 12
+  },
+  {
+    "Health": 200,
+    "Attack": 22,
+    "Name": "Mother-of-Pearl Leviathan",
+    "MonsterDrops": [
+      "Leviathan Scale",
+      "Serpent's Eye",
+      "Iridescent Pearl",
+      "Phosphorescent Fang"
+    ],
+    "Id": 13
+  },
+  {
+    "Health": 250,
+    "Attack": 25,
+    "Name": "The Island's Consciousness",
+    "MonsterDrops": [
+      "Fragment of Will",
+      "Primordial Water",
+      "Eternal Shard",
+      "The Island's Core"
+    ],
+    "Id": 14
+  }
+]

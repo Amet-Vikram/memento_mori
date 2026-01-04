@@ -50,7 +50,7 @@ public class Monster : Entity
 
     public string getMonsterStats()
     {
-        return $"\nName: {this.Name}\nHealth: {getHealth()}\nAttack: {getAttack()}";
+        return $"\n\tName: {this.Name}\n\tHealth: {getHealth()}\n\tAttack: {getAttack()}";
     }
 
     public int pickGesture()

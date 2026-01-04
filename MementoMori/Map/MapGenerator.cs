@@ -55,6 +55,10 @@ public class MapGenerator
 
     public MapData? readMapRoomsFromSaveFile()
     {
+        if (!File.Exists(saveMapDataPath))
+        {
+            return null;
+        }
 
         // Read the JSON file
         string jsonString = File.ReadAllText(saveMapDataPath).Trim();
@@ -68,6 +72,34 @@ public class MapGenerator
             return null;
         }
 
+        return data;
+    }
+
+    public MapData generateNewMapData()
+    {
+        // Read the JSON file
+        string jsonString = File.ReadAllText(newRoomListPath).Trim();
+
+        // Deserialize List of Rooms
+        List<Room>? roomList = JsonSerializer.Deserialize<List<Room>>(jsonString, enumStringOptions);
+
+        if (roomList == null)
+        {
+            throw new Exception("Room list not found");
+        }
+
+        foreach (Room room in roomList)
+        {
+            Console.WriteLine($"{room.Position}: {room.Monsters.Count}");
+        }
+
+        // Initialize Map data with default values
+        MapData data = new();
+        data.Rooms = roomList;
+        data.Size = (int)Math.Sqrt(roomList.Count);
+        data.PlayerPosition = 0;
+
+        Console.WriteLine("New Map initialized...");
         return data;
     }
 

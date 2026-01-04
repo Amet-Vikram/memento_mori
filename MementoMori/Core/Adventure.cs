@@ -1,6 +1,8 @@
 ﻿
 using System;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading;
 
 public enum Directions
 {
@@ -25,6 +27,7 @@ public class Adventure
         gridSize = size;
         this.playerPosition = playerPosition;
         //populateMap();
+        populateMonsterListFromFile();
     }
 
     ColorPal cp = new ColorPal();
@@ -36,6 +39,9 @@ public class Adventure
     int gridSize = 9;
     int playerPosition;
 
+    string monsterListPath = @"../../../Monsters_List.json";
+    List<Monster> monsterList = new List<Monster>();
+
     public int GridSize
     {
         get { return gridSize; }
@@ -46,8 +52,11 @@ public class Adventure
     // Adventure actions
     List<string> availableChoices = [];
 
-    public void drawMap(int playerX, int playerY)
+    public void drawMap()
     {
+        Console.Clear();
+        int playerX = calculatePlayerX(playerPosition);
+        int playerY = calculatePlayerY(playerPosition);
         for (int row = 0; row < gridSize; row++)
         {
             string separator = (row == 0) ? " " : "|";
@@ -100,6 +109,10 @@ public class Adventure
                 cp.WriteWhite($"{separatorAtLast}\n");
             }
         }
+
+        cp.WriteLnWhite("\n ... Press any key to go back");
+        Console.ReadKey();
+        Console.Clear();
     }
 
     void renderCellState(RoomType state)
@@ -166,7 +179,7 @@ public class Adventure
 
         // Player can
         // 1. Move(4 directions)
-        // 2. Lurk (Wait for an enemey to show up)
+        // 2. Lurk (Wait for an enemy to show up)
         // 3. Rest (Increase bit of health if conditions are met, they can get ambused too)
         // 4. Open Map (prints the map with legend)
         // 5. Interact (derived from the room)
@@ -185,44 +198,18 @@ public class Adventure
             // 2. Show Player Options
             int playerChoiceIndex = input.showAndPickAnItem(availableChoices, false);
 
+            // 1. Move(4 directions)
             if (availableChoices[playerChoiceIndex] == choiceUtil.sMove)
             {
-                List<string> exits = currentRoom.RoomExits.ConvertAll(f => f.ToString()); ;
-                int playerDirectionIndex = input.showAndPickAnItem(exits);
-
-                // Update Current Room
-                currentRoom = updateCurrentLocation(currentRoom.RoomExits[playerDirectionIndex], currentRoom);
-
-                // did the player encounter any enemy
-                List<Monster?> monsterList = new List<Monster?>();
-                Monster monster = new Monster(id: 1);
-                monster.Attack = 3;
-                monster.Health = 20;
-                monster.Name = "Crab";
-                monsterList.Add(monster);
-                monsterList.Add(null);
-                monsterList.Add(null);
-
-                Monster? encounteredEnemy = enemyEncounter(monsterList);
-
-                if (encounteredEnemy != null)
-                {
-                    Combat combat = new Combat(player, monster);
-                    CombatResult result = combat.enterCombatLoop();
-
-                    if (result == CombatResult.Lost)
-                    {
-                        cp.WriteLnRed("..... You Died.....");
-                        isPlayerExploring = false;
-                    }
-                }
-
-
-                // update the player position
-                playerPosition = currentRoom.Position;
+                handleMovePlayer(ref currentRoom, ref isPlayerExploring);
             }
 
-            if (availableChoices[playerChoiceIndex] == choiceUtil.sQuitToMenu)
+            else if (availableChoices[playerChoiceIndex] == choiceUtil.sViewMap)
+            {
+                drawMap();
+            }
+
+            else if (availableChoices[playerChoiceIndex] == choiceUtil.sQuitToMenu)
             {
                 saveGame();
                 isPlayerExploring = false;
@@ -237,7 +224,8 @@ public class Adventure
         // Depending on the rooms the choices will change.
     }
 
-    Room updateCurrentLocation(Directions direction, Room currentRoom)
+    // Player Movement
+    Room findNextRoom(Directions direction, Room currentRoom)
     {
         int y = calculatePlayerY(currentRoom.Position);
         int x = calculatePlayerX(currentRoom.Position);
@@ -257,14 +245,92 @@ public class Adventure
         return map[x, y];
     }
 
-    int calculatePlayerY(int position) => position % GridSize;
-    int calculatePlayerX(int position) => position / GridSize;
-
-    Monster? enemyEncounter(List<Monster?> enemyList)
+    Monster? enemyEncounter(List<int?> enemyList)
     {
         if (enemyList.Count == 0) return null;
 
         int randomIndex = rng.generateRNG(Min: 0, Max: enemyList.Count - 1);
-        return enemyList[randomIndex];
+        int? monsterID = enemyList[randomIndex]!;
+
+        //Console.WriteLine($"Random index: {randomIndex}");
+        //Console.WriteLine($"Monster ID: {monsterID}");
+
+        if (monsterID != null)
+        {
+            Monster? monster = monsterList.Find((Monster monster) => monster.Id == monsterID);
+            //Console.WriteLine(monster?.Name);
+            return monsterList.Find((Monster monster) => monster.Id == monsterID);
+        }
+        return null;
     }
+
+    void handleMovePlayer(ref Room currentRoom, ref bool isPlayerExploring)
+    {
+        
+        List<string> exits = currentRoom.RoomExits.ConvertAll(f => f.ToString()); ;
+        int playerDirectionIndex = input.showAndPickAnItem(exits);
+
+        // Update Current Room
+        currentRoom = findNextRoom(currentRoom.RoomExits[playerDirectionIndex], currentRoom);
+
+        // did the player encounter any enemy
+        //List<Monster?> monsterList = new List<Monster?>();
+        //Monster monster = new Monster(id: 1);
+        //monster.Attack = 3;
+        //monster.Health = 20;
+        //monster.Name = "Crab";
+        //monsterList.Add(monster);
+        //monsterList.Add(null);
+        //monsterList.Add(null);
+
+        // SKIP THIS IF THE ROOM IS A VILLAGE
+        Monster? encounteredEnemy = enemyEncounter(currentRoom.Monsters);
+        //Console.WriteLine($"Room:{currentRoom.Position}");
+        cp.AnimateTypedOut("Travelling...");
+
+        if (encounteredEnemy != null)
+        {
+            cp.AnimateTypedOut($"A {encounteredEnemy.Name} attacks you.");
+            cp.WriteLnRed($"\nFIGHT {encounteredEnemy.Name}\n");
+            cp.WriteLnGray("...Press any key to continue");
+            Console.ReadKey();
+            // Clear Console to not avoid carrying any artefacts over
+            Console.Clear();
+
+            Combat combat = new Combat(player, encounteredEnemy);
+            CombatResult result = combat.enterCombatLoop();
+
+            if (result == CombatResult.Lost)
+            {
+                cp.WriteLnRed("..... You Died.....");
+                isPlayerExploring = false;
+            }
+
+            cp.AnimateTypedOut($"{encounteredEnemy.Name} Defeated");
+        }
+
+
+        // update the player position
+        playerPosition = currentRoom.Position;
+        cp.WriteGray("Press any key to continue journey...");
+        Console.ReadKey();
+        Console.Clear();
+    }
+
+    void populateMonsterListFromFile() 
+    {
+
+        // Read the JSON file
+        string jsonString = File.ReadAllText(monsterListPath).Trim();
+
+        // Deserialize List of Rooms
+        List<Monster> data = JsonSerializer.Deserialize<List<Monster>>(jsonString) ?? throw new Exception("Failed to load monsters.");
+        monsterList = data;
+    }
+    
+
+
+    int calculatePlayerY(int position) => position % GridSize;
+    int calculatePlayerX(int position) => position / GridSize;
+
 }

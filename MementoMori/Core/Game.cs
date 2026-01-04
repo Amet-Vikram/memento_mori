@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Numerics;
 using System.Reflection;
+using System.Text.Json;
 
 
 
@@ -33,6 +34,9 @@ public class Game
         if(data == null)
         {
             cp.WriteLnRed("NO SAVES FOUND");
+
+            // Create a new Save file
+            data = mapGenerator.generateNewMapData();
         }
 
         Room[,] savedMap = mapGenerator.generateGridMap(data!);

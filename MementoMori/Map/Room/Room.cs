@@ -16,10 +16,17 @@ public class Room
     RoomType type;
     List<Directions> roomExits;
     string description;
+    List<int?> monsters;
 
-    protected ColorPal cp = new ColorPal();
+    protected ColorPal cp = new();
 
     // Type of monsters to be found...
+    [JsonInclude]
+    public List<int?> Monsters
+    {
+        get { return monsters; }
+        set { monsters = value; }
+    }
 
     [JsonInclude]
     public RoomType Type
@@ -50,15 +57,16 @@ public class Room
 
     public Room() { }
 
-    protected Room(Room other) 
+    protected Room(Room other)
     {
         this.position = other.position;
         this.type = other.type;
         this.roomExits = other.roomExits;
         this.description = other.description;
+        this.monsters = other.monsters;
     }
 
-    public Room(int position,RoomType type, List<Directions> roomExits, string description)
+    public Room(int position, RoomType type, List<Directions> roomExits, string description)
     {
         this.position = position;
         this.type = type;
@@ -105,7 +113,7 @@ public class Room
     : "   | |________________________| |\r\n   |____________________________|");
     }
 
-    protected void drawDescription() 
+    protected void drawDescription()
     {
         cp.AnimateTypedOut($"Room {Position}\n{Description}", ConsoleColor.DarkYellow);
     }

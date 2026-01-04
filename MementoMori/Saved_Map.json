@@ -1,6 +1,13 @@
 {
   "Rooms": [
     {
+      "Monsters": [
+        1,
+        1,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "You awaken on a sandy shore, your clothes soaked with seawater. Wreckage from your ship litters the beach. The sound of waves mingles with the cry of distant seabirds as you take in your first glimpse of this mysterious island.",
       "RoomExits": [
@@ -10,8 +17,15 @@
       "Position": 0
     },
     {
+      "Monsters": [
+        1,
+        1,
+        1,
+        2,
+        null
+      ],
       "Type": 1,
-      "Description": "A narrow beach stretches along the island's edge, with tide pools teeming with strange, luminescent creatures. The ocean spray carries an unusual sweet scent.",
+      "Description": "A narrow beach stretches along the island\u0027s edge, with tide pools teeming with strange, luminescent creatures. The ocean spray carries an unusual sweet scent.",
       "RoomExits": [
         2,
         3
@@ -19,12 +33,19 @@
       "Position": 1
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 2
     },
     {
+      "Monsters": [
+        1,
+        2,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "Rocky cliffs rise sharply here, carved by centuries of relentless waves. Salt-crusted stones form natural steps leading further inland.",
       "RoomExits": [
@@ -34,8 +55,9 @@
       "Position": 3
     },
     {
+      "Monsters": [],
       "Type": 2,
-      "Description": "A small fishing village clings to the coastline, its buildings constructed from driftwood and salvaged ship parts. The locals eye you warily, clearly unaccustomed to outsiders. An old sailor at the dock might know something about the island's secrets.",
+      "Description": "A small fishing village clings to the coastline, its buildings constructed from driftwood and salvaged ship parts. The locals eye you warily, clearly unaccustomed to outsiders. An old sailor at the dock might know something about the island\u0027s secrets.",
       "RoomExits": [
         2,
         3
@@ -43,12 +65,20 @@
       "Position": 4
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 5
     },
     {
+      "Monsters": [
+        1,
+        3,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "Coastal vegetation grows thick here - salt-resistant shrubs with twisted branches that seem to point inland, as if warning travelers away from the shore.",
       "RoomExits": [
@@ -58,8 +88,14 @@
       "Position": 6
     },
     {
+      "Monsters": [
+        2,
+        2,
+        4,
+        null
+      ],
       "Type": 1,
-      "Description": "A freshwater stream cuts through the landscape, flowing from the island's interior toward the sea. Strange fish with iridescent scales swim against the current.",
+      "Description": "A freshwater stream cuts through the landscape, flowing from the island\u0027s interior toward the sea. Strange fish with iridescent scales swim against the current.",
       "RoomExits": [
         1,
         3
@@ -67,14 +103,27 @@
       "Position": 7
     },
     {
+      "Monsters": [
+        6,
+        6,
+        null,
+        null
+      ],
       "Type": 3,
-      "Description": "An ancient lighthouse stands abandoned, its windows dark and broken. Inside, a weathered journal speaks of ships drawn to the island by an unnatural force. The final entry mentions something that must be found 'where the island's heart beats.'",
+      "Description": "An ancient lighthouse stands abandoned, its windows dark and broken. Inside, a weathered journal speaks of ships drawn to the island by an unnatural force. The final entry mentions something that must be found \u0027where the island\u0027s heart beats.\u0027",
       "RoomExits": [
         3
       ],
       "Position": 8
     },
     {
+      "Monsters": [
+        3,
+        4,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The jungle begins here, dense with palm trees and vines that drip with moisture. The air grows thick and humid, filled with the calls of unseen creatures.",
       "RoomExits": [
@@ -84,8 +133,15 @@
       "Position": 9
     },
     {
+      "Monsters": [
+        1,
+        2,
+        2,
+        null,
+        null
+      ],
       "Type": 1,
-      "Description": "Mangrove roots create a natural maze at the water's edge. Small crabs scuttle between the roots, and the mud squelches beneath your feet.",
+      "Description": "Mangrove roots create a natural maze at the water\u0027s edge. Small crabs scuttle between the roots, and the mud squelches beneath your feet.",
       "RoomExits": [
         0,
         1,
@@ -94,6 +150,13 @@
       "Position": 10
     },
     {
+      "Monsters": [
+        3,
+        4,
+        5,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A bamboo grove rustles with every breeze from the ocean. The stalks are marked with strange symbols, weathered but still visible.",
       "RoomExits": [
@@ -104,6 +167,13 @@
       "Position": 11
     },
     {
+      "Monsters": [
+        4,
+        4,
+        3,
+        7,
+        null
+      ],
       "Type": 1,
       "Description": "Tropical flowers bloom in impossible colors here, their petals seeming to shimmer in the dappled sunlight that filters through the canopy.",
       "RoomExits": [
@@ -115,8 +185,15 @@
       "Position": 12
     },
     {
+      "Monsters": [
+        4,
+        5,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
-      "Description": "Ancient stone markers dot this clearing, covered in moss and carved with the same symbols you've seen elsewhere on the island.",
+      "Description": "Ancient stone markers dot this clearing, covered in moss and carved with the same symbols you\u0027ve seen elsewhere on the island.",
       "RoomExits": [
         0,
         1,
@@ -126,6 +203,13 @@
       "Position": 13
     },
     {
+      "Monsters": [
+        3,
+        4,
+        10,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The sound of the ocean is fainter here, replaced by the constant drip of water from enormous fern fronds overhead.",
       "RoomExits": [
@@ -136,6 +220,12 @@
       "Position": 14
     },
     {
+      "Monsters": [
+        2,
+        8,
+        9,
+        null
+      ],
       "Type": 1,
       "Description": "A lagoon of crystal-clear water reflects the sky perfectly. Schools of colorful fish dart beneath the surface, undisturbed by your presence.",
       "RoomExits": [
@@ -146,30 +236,40 @@
       "Position": 15
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 16
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 17
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 18
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 19
     },
     {
+      "Monsters": [
+        4,
+        11,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "Volcanic rock forms natural paths here, black stone smoothed by countless years of rain and wind. Heat radiates from cracks in the ground.",
       "RoomExits": [
@@ -180,6 +280,13 @@
       "Position": 20
     },
     {
+      "Monsters": [
+        3,
+        4,
+        10,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The vegetation grows strange and twisted here, as if something beneath the soil affects the plants. Vines coil in unnatural spirals.",
       "RoomExits": [
@@ -191,6 +298,13 @@
       "Position": 21
     },
     {
+      "Monsters": [
+        2,
+        4,
+        9,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A waterfall cascades down moss-covered rocks, creating a fine mist that catches the light in rainbow patterns. The pool below is deep and dark.",
       "RoomExits": [
@@ -202,6 +316,13 @@
       "Position": 22
     },
     {
+      "Monsters": [
+        1,
+        3,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "Coconut palms lean at dramatic angles, their roots exposed by erosion. The sound of waves is clearly audible from this elevated position.",
       "RoomExits": [
@@ -212,6 +333,12 @@
       "Position": 23
     },
     {
+      "Monsters": [
+        4,
+        10,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A narrow ravine cuts through the landscape, its walls draped with hanging vines and orchids. Water trickles along the bottom.",
       "RoomExits": [
@@ -222,6 +349,13 @@
       "Position": 24
     },
     {
+      "Monsters": [
+        3,
+        3,
+        5,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The jungle opens to reveal a meadow of tall grasses that sway in the breeze. Wild parrots nest in the surrounding trees, their calls echoing across the clearing.",
       "RoomExits": [
@@ -231,8 +365,15 @@
       "Position": 25
     },
     {
+      "Monsters": [
+        3,
+        4,
+        5,
+        null,
+        null
+      ],
       "Type": 1,
-      "Description": "Enormous tree roots create a natural archway here. Beyond them, the path continues deeper into the island's mysterious interior.",
+      "Description": "Enormous tree roots create a natural archway here. Beyond them, the path continues deeper into the island\u0027s mysterious interior.",
       "RoomExits": [
         2,
         3
@@ -240,12 +381,20 @@
       "Position": 26
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 27
     },
     {
+      "Monsters": [
+        3,
+        5,
+        5,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A grove of banana trees provides shade and sustenance. Their broad leaves collect morning dew that drips steadily to the ground.",
       "RoomExits": [
@@ -255,6 +404,13 @@
       "Position": 28
     },
     {
+      "Monsters": [
+        4,
+        7,
+        7,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The air is thick with humidity here, and strange bioluminescent fungi grow on the trees, glowing faintly even in daylight.",
       "RoomExits": [
@@ -266,6 +422,13 @@
       "Position": 29
     },
     {
+      "Monsters": [
+        2,
+        3,
+        4,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A natural spring bubbles up from between the rocks, its water cool and sweet. The area around it is lush with life.",
       "RoomExits": [
@@ -276,6 +439,12 @@
       "Position": 30
     },
     {
+      "Monsters": [
+        4,
+        5,
+        11,
+        null
+      ],
       "Type": 1,
       "Description": "The path narrows as it winds between massive boulders, some carved with the faces of forgotten gods or guardians.",
       "RoomExits": [
@@ -286,24 +455,34 @@
       "Position": 31
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 32
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 33
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 34
     },
     {
+      "Monsters": [
+        1,
+        2,
+        6,
+        8,
+        null
+      ],
       "Type": 1,
       "Description": "Tide-carved caves dot the cliff face here, their entrances draped with seaweed. The sound of water echoes from within their depths.",
       "RoomExits": [
@@ -313,6 +492,13 @@
       "Position": 35
     },
     {
+      "Monsters": [
+        5,
+        null,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A rope bridge, ancient but still sturdy, spans a deep gorge. Far below, you can hear the rush of an underground river.",
       "RoomExits": [
@@ -321,6 +507,13 @@
       "Position": 36
     },
     {
+      "Monsters": [
+        4,
+        7,
+        7,
+        10,
+        null
+      ],
       "Type": 1,
       "Description": "The jungle floor is carpeted with phosphorescent moss that glows softly at night. Strange insects with crystalline wings flit between the flowers.",
       "RoomExits": [
@@ -332,6 +525,13 @@
       "Position": 37
     },
     {
+      "Monsters": [
+        4,
+        4,
+        5,
+        11,
+        null
+      ],
       "Type": 1,
       "Description": "A circle of standing stones rises from the undergrowth, each covered in intricate carvings depicting ships, storms, and a great eye watching from beneath the waves.",
       "RoomExits": [
@@ -342,12 +542,20 @@
       "Position": 38
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 39
     },
     {
+      "Monsters": [
+        4,
+        6,
+        10,
+        10,
+        null
+      ],
       "Type": 1,
       "Description": "The canopy is so thick here that little sunlight penetrates. The air is cool and damp, and everything is covered in a layer of moisture.",
       "RoomExits": [
@@ -358,6 +566,13 @@
       "Position": 40
     },
     {
+      "Monsters": [
+        5,
+        5,
+        6,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A natural amphitheater formed by curved rock walls creates perfect acoustics. Your footsteps echo multiple times before fading.",
       "RoomExits": [
@@ -367,20 +582,31 @@
       "Position": 41
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 42
     },
     {
+      "Monsters": [
+        12
+      ],
       "Type": 4,
-      "Description": "A corrupted shrine stands in a clearing where the trees have died and the ground is scorched black. At its center, a monstrous creature born of the island's curse guards an ancient seal. Its form shifts between flesh and shadow, and its roar shakes the very earth.",
+      "Description": "A corrupted shrine stands in a clearing where the trees have died and the ground is scorched black. At its center, a monstrous creature born of the island\u0027s curse guards an ancient seal. Its form shifts between flesh and shadow, and its roar shakes the very earth.",
       "RoomExits": [
         1
       ],
       "Position": 43
     },
     {
+      "Monsters": [
+        11,
+        null,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A field of volcanic glass shards glitters in the sunlight. Walking here requires careful footing to avoid the razor-sharp edges.",
       "RoomExits": [
@@ -390,12 +616,20 @@
       "Position": 44
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 45
     },
     {
+      "Monsters": [
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The remnants of an old expedition camp lie scattered here - rotted tents, rusted equipment, and a journal that ends mid-sentence.",
       "RoomExits": [
@@ -406,6 +640,13 @@
       "Position": 46
     },
     {
+      "Monsters": [
+        5,
+        null,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "Exotic bird calls echo from every direction. The trees here are home to species found nowhere else in the world.",
       "RoomExits": [
@@ -416,12 +657,20 @@
       "Position": 47
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 48
     },
     {
+      "Monsters": [
+        1,
+        2,
+        2,
+        8,
+        null
+      ],
       "Type": 1,
       "Description": "A salt marsh spreads before you, the water shallow and brackish. Wading birds with impossibly long legs stalk through the reeds.",
       "RoomExits": [
@@ -431,8 +680,15 @@
       "Position": 49
     },
     {
+      "Monsters": [
+        1,
+        1,
+        9,
+        null,
+        null
+      ],
       "Type": 1,
-      "Description": "The ground is littered with shells, some mundane, others unlike anything you've seen before - spiral patterns that seem to shift when you're not looking directly at them.",
+      "Description": "The ground is littered with shells, some mundane, others unlike anything you\u0027ve seen before - spiral patterns that seem to shift when you\u0027re not looking directly at them.",
       "RoomExits": [
         0,
         1,
@@ -442,6 +698,13 @@
       "Position": 50
     },
     {
+      "Monsters": [
+        4,
+        5,
+        10,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A giant fig tree dominates this area, its aerial roots creating a natural cage around its massive trunk. Something important feels close.",
       "RoomExits": [
@@ -451,26 +714,36 @@
       "Position": 51
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 52
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 53
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 54
     },
     {
+      "Monsters": [
+        3,
+        4,
+        4,
+        10,
+        null
+      ],
       "Type": 1,
-      "Description": "The path leads through a tunnel of vegetation so dense it's almost like being underwater. Strange sounds echo from deeper in the jungle.",
+      "Description": "The path leads through a tunnel of vegetation so dense it\u0027s almost like being underwater. Strange sounds echo from deeper in the jungle.",
       "RoomExits": [
         0,
         1
@@ -478,8 +751,15 @@
       "Position": 55
     },
     {
+      "Monsters": [
+        2,
+        4,
+        8,
+        9,
+        null
+      ],
       "Type": 1,
-      "Description": "A depression in the land has filled with rainwater, creating a murky pond. The water's surface ripples though there's no wind.",
+      "Description": "A depression in the land has filled with rainwater, creating a murky pond. The water\u0027s surface ripples though there\u0027s no wind.",
       "RoomExits": [
         0,
         1,
@@ -489,6 +769,13 @@
       "Position": 56
     },
     {
+      "Monsters": [
+        3,
+        4,
+        7,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "Flowering vines have overtaken everything here, creating walls of blooms in shades of purple and red. Their scent is almost overwhelming.",
       "RoomExits": [
@@ -498,12 +785,20 @@
       "Position": 57
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 58
     },
     {
+      "Monsters": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The jungle gives way to a rocky plateau. From here you can see much of the island spread before you, with the ocean glittering in every direction.",
       "RoomExits": [
@@ -513,6 +808,13 @@
       "Position": 59
     },
     {
+      "Monsters": [
+        3,
+        4,
+        5,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A grove of palms grows in perfect geometric patterns, clearly planted by human hands long ago. Their arrangement forms symbols visible only from above.",
       "RoomExits": [
@@ -524,6 +826,12 @@
       "Position": 60
     },
     {
+      "Monsters": [
+        4,
+        11,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The air shimmers with heat here. Steam rises from vents in the ground, and the smell of sulfur is strong.",
       "RoomExits": [
@@ -533,12 +841,16 @@
       "Position": 61
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 62
     },
     {
+      "Monsters": [
+        13
+      ],
       "Type": 4,
       "Description": "A sea cave opens before you, its depths lit by an eerie phosphorescent glow. Within dwells a leviathan - a massive serpent whose scales gleam like mother-of-pearl. It guards the passage to deeper mysteries, and its hypnotic eyes promise doom to those who cannot best it.",
       "RoomExits": [
@@ -547,12 +859,20 @@
       "Position": 63
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 64
     },
     {
+      "Monsters": [
+        1,
+        1,
+        2,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "Black sand beaches mark this northern shore. The sand is warm to the touch even in shadow, and leaving footprints feels like walking on velvet.",
       "RoomExits": [
@@ -563,8 +883,9 @@
       "Position": 65
     },
     {
+      "Monsters": [],
       "Type": 2,
-      "Description": "A hidden sanctuary built into the island's cliffs serves as a refuge for those who've learned to survive here. The inhabitants are descendants of shipwreck survivors from many nations, and they speak of the island's power in hushed tones. Their elder possesses knowledge crucial to understanding this place.",
+      "Description": "A hidden sanctuary built into the island\u0027s cliffs serves as a refuge for those who\u0027ve learned to survive here. The inhabitants are descendants of shipwreck survivors from many nations, and they speak of the island\u0027s power in hushed tones. Their elder possesses knowledge crucial to understanding this place.",
       "RoomExits": [
         0,
         1,
@@ -574,6 +895,13 @@
       "Position": 66
     },
     {
+      "Monsters": [
+        1,
+        2,
+        8,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A narrow spit of land extends into the sea, waves crashing on both sides. At high tide, this path becomes impassable.",
       "RoomExits": [
@@ -582,12 +910,20 @@
       "Position": 67
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 68
     },
     {
+      "Monsters": [
+        1,
+        4,
+        9,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The vegetation parts to reveal a small grotto with walls of living coral, somehow surviving far from the sea. Water drips musically from their branches.",
       "RoomExits": [
@@ -598,6 +934,13 @@
       "Position": 69
     },
     {
+      "Monsters": [
+        1,
+        2,
+        8,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "An old wooden pier extends into a sheltered cove, its planks weathered but still sound. Someone maintained this recently.",
       "RoomExits": [
@@ -608,12 +951,20 @@
       "Position": 70
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 71
     },
     {
+      "Monsters": [
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The path climbs steeply here, switchbacking up the side of a hill. The air grows cooler and clearer with elevation.",
       "RoomExits": [
@@ -623,6 +974,13 @@
       "Position": 72
     },
     {
+      "Monsters": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A wind-swept ridge offers dramatic views but treacherous footing. The gusts are so strong they nearly knock you off balance.",
       "RoomExits": [
@@ -632,8 +990,15 @@
       "Position": 73
     },
     {
+      "Monsters": [
+        11,
+        null,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
-      "Description": "The peak of a small mountain provides a commanding view of the entire island. From here, you can see patterns in the landscape that weren't visible from below.",
+      "Description": "The peak of a small mountain provides a commanding view of the entire island. From here, you can see patterns in the landscape that weren\u0027t visible from below.",
       "RoomExits": [
         0,
         1,
@@ -642,6 +1007,13 @@
       "Position": 74
     },
     {
+      "Monsters": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "A saddle between two peaks creates a natural pass. The wind howls through constantly, creating an eerie whistling sound.",
       "RoomExits": [
@@ -651,18 +1023,27 @@
       "Position": 75
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 76
     },
     {
+      "Monsters": [],
       "Type": 0,
       "Description": "",
       "RoomExits": [],
       "Position": 77
     },
     {
+      "Monsters": [
+        4,
+        7,
+        11,
+        null,
+        null
+      ],
       "Type": 1,
       "Description": "The path descends into a crater, its floor hidden by mist. Strange lights flicker within the fog - natural phosphorescence or something more?",
       "RoomExits": [
@@ -672,8 +1053,15 @@
       "Position": 78
     },
     {
+      "Monsters": [
+        4,
+        4,
+        11,
+        11,
+        null
+      ],
       "Type": 3,
-      "Description": "At the island's heart stands a temple of black stone, half-submerged in the earth as if sinking. Its entrance is carved with scenes of ships being drawn to the island throughout history. This is the source - where the island's consciousness dwells. Your final answers lie within.",
+      "Description": "At the island\u0027s heart stands a temple of black stone, half-submerged in the earth as if sinking. Its entrance is carved with scenes of ships being drawn to the island throughout history. This is the source - where the island\u0027s consciousness dwells. Your final answers lie within.",
       "RoomExits": [
         0,
         1,
@@ -682,8 +1070,11 @@
       "Position": 79
     },
     {
+      "Monsters": [
+        14
+      ],
       "Type": 4,
-      "Description": "The temple's inner chamber surrounds a pool of water that reflects no light. From its depths rises the island's guardian - an ancient entity that has lured ships here for millennia, feeding on their despair. It is neither living nor dead, a manifestation of the island's will made flesh. To escape this place, you must face what lurks in those dark waters.",
+      "Description": "The temple\u0027s inner chamber surrounds a pool of water that reflects no light. From its depths rises the island\u0027s guardian - an ancient entity that has lured ships here for millennia, feeding on their despair. It is neither living nor dead, a manifestation of the island\u0027s will made flesh. To escape this place, you must face what lurks in those dark waters.",
       "RoomExits": [
         3
       ],
@@ -691,5 +1082,5 @@
     }
   ],
   "Size": 9,
-  "PlayerPosition": 4
+  "PlayerPosition": 0
 }

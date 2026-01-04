@@ -23,7 +23,7 @@ public class Player : Entity
 
     public string getPlayerStats()
     {
-        return $"\nName: {this.Name}\nHealth: {getHealth()}\nAttack: {getAttack()}";
+        return $"\n\tName: {this.Name}\n\tHealth: {getHealth()}\n\tAttack: {getAttack()}";
     }
 
     public void takeDamage(int damage)

@@ -69,6 +69,13 @@
         Console.ForegroundColor = defaultColor;
     }
 
+    public void WriteLnGray(string text)
+    {
+        Console.ForegroundColor = ConsoleColor.Gray;
+        Console.WriteLine(text);
+        Console.ForegroundColor = defaultColor;
+    }
+
     public void WriteGray(string text)
     {
         Console.ForegroundColor = ConsoleColor.Gray;
@@ -109,7 +116,7 @@
         foreach (var character in text)
         {
             Console.Write(character);
-            Thread.Sleep(30);
+            Thread.Sleep(10);
         }
         Console.WriteLine();
         //Console.ReadLine();
