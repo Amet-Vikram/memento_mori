@@ -17,7 +17,7 @@
 
     // Adventure Actions
     public string sMove = "Move";
-    public string sLurk = "Lurk";
+    //public string sLurk = "Lurk";
     public string sRest = "Rest";
     public string sViewMap = "View Map";
     public string sInteract = "Interact";
@@ -46,7 +46,7 @@
     {
         gestureChoices.AddRange([sRock, sPaper, sScissors]);
         contingencyChoices.AddRange([sPunish, sUseItem]);
-        adventureChoices.AddRange([sMove, sLurk, sRest, sViewMap, sInteract, sQuitToMenu]);
+        adventureChoices.AddRange([sMove, sRest, sViewMap, sQuitToMenu]);
         directionChoices.AddRange(Enum.GetValues(typeof(Directions)).Cast<Directions>());
     }
 }

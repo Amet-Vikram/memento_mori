@@ -201,7 +201,7 @@ public class Adventure
             // 1. Move(4 directions)
             if (availableChoices[playerChoiceIndex] == choiceUtil.sMove)
             {
-                handleMovePlayer(ref currentRoom, ref isPlayerExploring);
+                handlePlayerMove(ref currentRoom, ref isPlayerExploring);
             }
 
             else if (availableChoices[playerChoiceIndex] == choiceUtil.sViewMap)
@@ -209,6 +209,10 @@ public class Adventure
                 drawMap();
             }
 
+            else if (availableChoices[playerChoiceIndex] == choiceUtil.sRest)
+            {
+                handlePlayerRest(ref currentRoom, ref isPlayerExploring);
+            }
             else if (availableChoices[playerChoiceIndex] == choiceUtil.sQuitToMenu)
             {
                 saveGame();
@@ -219,9 +223,15 @@ public class Adventure
 
     void populateRoomChoices(Room room)
     {
+        Console.WriteLine("Populated!");
         availableChoices = choiceUtil.adventureChoices;
+        // TODO: REMOVE INTERACT IF ROOM ISNT VILLAGE...
 
         // Depending on the rooms the choices will change.
+        if (room.Type == RoomType.Village)
+        {
+            availableChoices.Add(choiceUtil.sInteract);
+        }
     }
 
     // Player Movement
@@ -264,41 +274,49 @@ public class Adventure
         return null;
     }
 
-    void handleMovePlayer(ref Room currentRoom, ref bool isPlayerExploring)
+    void handlePlayerMove(ref Room currentRoom, ref bool isPlayerExploring)
     {
         
         List<string> exits = currentRoom.RoomExits.ConvertAll(f => f.ToString()); ;
         int playerDirectionIndex = input.showAndPickAnItem(exits);
 
-        // Update Current Room
+        // Grab Next room for encounters.
         currentRoom = findNextRoom(currentRoom.RoomExits[playerDirectionIndex], currentRoom);
 
-        // did the player encounter any enemy
-        //List<Monster?> monsterList = new List<Monster?>();
-        //Monster monster = new Monster(id: 1);
-        //monster.Attack = 3;
-        //monster.Health = 20;
-        //monster.Name = "Crab";
-        //monsterList.Add(monster);
-        //monsterList.Add(null);
-        //monsterList.Add(null);
-
-        // SKIP THIS IF THE ROOM IS A VILLAGE
         Monster? encounteredEnemy = enemyEncounter(currentRoom.Monsters);
-        //Console.WriteLine($"Room:{currentRoom.Position}");
         cp.AnimateTypedOut("Travelling...");
+
+        //if (encounteredEnemy != null)
+        //{
+        //    CombatResult result = resolveMonsterEncounter(encounteredEnemy);
+
+        //    if (result == CombatResult.Lost)
+        //    {
+        //        cp.WriteLnRed("..... You Died.....");
+        //        isPlayerExploring = false;
+        //    }
+
+        //    cp.AnimateTypedOut($"{encounteredEnemy.Name} Defeated");
+        //}
+
+
+        // update the player position
+        playerPosition = currentRoom.Position;
+        cp.WriteGray("Press any key to continue journey...");
+        Console.ReadKey();
+        Console.Clear();
+    }
+
+    void handlePlayerRest(ref Room currentRoom, ref bool isPlayerExploring) 
+    {
+        int healAmount = 8;
+        Monster? encounteredEnemy = enemyEncounter(currentRoom.Monsters);
+        cp.AnimateTypedOut("Resting...");
 
         if (encounteredEnemy != null)
         {
-            cp.AnimateTypedOut($"A {encounteredEnemy.Name} attacks you.");
-            cp.WriteLnRed($"\nFIGHT {encounteredEnemy.Name}\n");
-            cp.WriteLnGray("...Press any key to continue");
-            Console.ReadKey();
-            // Clear Console to not avoid carrying any artefacts over
-            Console.Clear();
-
-            Combat combat = new Combat(player, encounteredEnemy);
-            CombatResult result = combat.enterCombatLoop();
+            cp.AnimateTypedOut("It's an Ambush!");
+            CombatResult result = resolveMonsterEncounter(encounteredEnemy);
 
             if (result == CombatResult.Lost)
             {
@@ -308,13 +326,22 @@ public class Adventure
 
             cp.AnimateTypedOut($"{encounteredEnemy.Name} Defeated");
         }
+        // Heal the player
+        cp.AnimateTypedOut($"You feel energized. +{healAmount} HP.");
+        player.addHealth(healAmount);
+    }
 
-
-        // update the player position
-        playerPosition = currentRoom.Position;
-        cp.WriteGray("Press any key to continue journey...");
+    CombatResult resolveMonsterEncounter(Monster monster)
+    {
+        cp.AnimateTypedOut($"A {monster.Name} attacks you.");
+        cp.WriteLnRed($"\nFIGHT {monster.Name}\n");
+        cp.WriteLnGray("...Press any key to continue");
         Console.ReadKey();
+        // Clear Console to not avoid carrying any artefacts over
         Console.Clear();
+
+        Combat combat = new Combat(player, monster);
+        return combat.enterCombatLoop();
     }
 
     void populateMonsterListFromFile() 
