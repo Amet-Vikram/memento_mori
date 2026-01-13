@@ -176,16 +176,12 @@ public class Adventure
         Room currentRoom = map[playerX, playerY];
         // Start Adventure Loop
         // Adventrure loop ends when: 1. Player dies 2. Reaches Map end (defeating the boss)
+        
 
-        // Player can
-        // 1. Move(4 directions)
-        // 2. Lurk (Wait for an enemy to show up)
-        // 3. Rest (Increase bit of health if conditions are met, they can get ambused too)
-        // 4. Open Map (prints the map with legend)
-        // 5. Interact (derived from the room)
-        // 5.1 Talk (if there is a traveller around to exchange info)
-        // 5.2 Buy Stuff at village...
-        // 6 Save and Quit
+        // 5. Interact (derived from the room) (PENDING)
+        // 5.1 Talk (if there is a traveller around to exchange info) (PENDING)
+        // 5.2 Buy Stuff at village... (PENDING)
+
         bool isPlayerExploring = true;
 
         while (isPlayerExploring)
@@ -198,21 +194,25 @@ public class Adventure
             // 2. Show Player Options
             int playerChoiceIndex = input.showAndPickAnItem(availableChoices, false);
 
+            // Player can
             // 1. Move(4 directions)
             if (availableChoices[playerChoiceIndex] == choiceUtil.sMove)
             {
                 handlePlayerMove(ref currentRoom, ref isPlayerExploring);
             }
 
+            // 4. Open Map (prints the map with legend)
             else if (availableChoices[playerChoiceIndex] == choiceUtil.sViewMap)
             {
                 drawMap();
             }
 
+            // 3. Rest (Increase bit of health if conditions are met, they can get ambused too)
             else if (availableChoices[playerChoiceIndex] == choiceUtil.sRest)
             {
                 handlePlayerRest(ref currentRoom, ref isPlayerExploring);
             }
+            // 6 Save and Quit
             else if (availableChoices[playerChoiceIndex] == choiceUtil.sQuitToMenu)
             {
                 saveGame();
@@ -286,18 +286,18 @@ public class Adventure
         Monster? encounteredEnemy = enemyEncounter(currentRoom.Monsters);
         cp.AnimateTypedOut("Travelling...");
 
-        //if (encounteredEnemy != null)
-        //{
-        //    CombatResult result = resolveMonsterEncounter(encounteredEnemy);
+        if (encounteredEnemy != null)
+        {
+            CombatResult result = resolveMonsterEncounter(encounteredEnemy);
 
-        //    if (result == CombatResult.Lost)
-        //    {
-        //        cp.WriteLnRed("..... You Died.....");
-        //        isPlayerExploring = false;
-        //    }
+            if (result == CombatResult.Lost)
+            {
+                cp.WriteLnRed("..... You Died.....");
+                isPlayerExploring = false;
+            }
 
-        //    cp.AnimateTypedOut($"{encounteredEnemy.Name} Defeated");
-        //}
+            cp.AnimateTypedOut($"{encounteredEnemy.Name} Defeated");
+        }
 
 
         // update the player position
