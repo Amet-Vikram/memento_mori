@@ -2,16 +2,17 @@
 using System.Text.Json.Serialization;
 
 // Map.json generated using https://riskylab.com/tilemap/
-public class MapGenerator
+public class GameIO
 {
     //string path = @"../../../Map.json";
     string newRoomListPath = @"../../../Room_List.json";
     string saveMapDataPath = @"../../../Saved_Map.json";
+    string savePlayerPath = @"../../../Player_Data.json";
 
     // Create our serialization options
     JsonSerializerOptions enumStringOptions = new JsonSerializerOptions { WriteIndented = true };
 
-    public MapGenerator()
+    public GameIO()
     {
         // Add enum converters
         enumStringOptions.Converters.Add(new JsonNumberEnumConverter<RoomType>());
@@ -53,6 +54,24 @@ public class MapGenerator
         return map;
     }
 
+    public Player registerPlayer()
+    {
+        Console.WriteLine("\nWhat's your character called?");
+        string? playerName = null;
+
+        while (playerName == null)
+        {
+            Console.Write("\nEnter name: ");
+            playerName = Console.ReadLine();
+            if (playerName == null)
+            {
+                Console.WriteLine("Invalid Name, try again.");
+            }
+        }
+        // PLAYER
+        return new Player(playerName);
+    }
+
     public MapData? readMapRoomsFromSaveFile()
     {
         if (!File.Exists(saveMapDataPath))
@@ -65,6 +84,28 @@ public class MapGenerator
 
         // Deserialize List of Rooms
         MapData data = JsonSerializer.Deserialize<MapData>(jsonString, enumStringOptions);
+
+        if (data == null)
+        {
+            Console.WriteLine("Failed to load map data.");
+            return null;
+        }
+
+        return data;
+    }
+
+    public Player? readPlayerFromSaveFile()
+    {
+        if (!File.Exists(savePlayerPath))
+        {
+            return null;
+        }
+
+        // Read the JSON file
+        string jsonString = File.ReadAllText(saveMapDataPath).Trim();
+
+        // Deserialize List of Rooms
+        Player data = JsonSerializer.Deserialize<Player>(jsonString, enumStringOptions);
 
         if (data == null)
         {
@@ -108,5 +149,12 @@ public class MapGenerator
         var json = JsonSerializer.Serialize(content, enumStringOptions);
         File.WriteAllText(saveMapDataPath, json);
         Console.WriteLine($"Path: {saveMapDataPath}");
+    }
+
+    public void savePlayerData(Player player)
+    {
+        var json = JsonSerializer.Serialize(player, enumStringOptions);
+        File.WriteAllText(savePlayerPath, json);
+        Console.WriteLine($"Path: {savePlayerPath}");
     }
 }

@@ -1,8 +1,5 @@
 ﻿
-using System;
 using System.Text.Json;
-using System.Text.Json.Serialization;
-using System.Threading;
 
 public enum Directions
 {
@@ -148,7 +145,7 @@ public class Adventure
     {
         MapData mapData = new MapData();
         List<Room> jsonList = new List<Room>();
-        MapGenerator mapGenerator = new MapGenerator();
+        GameIO mapGenerator = new GameIO();
 
         // Populate list with current grid instance
         for (int i = 0; i < GridSize; i++)
@@ -167,6 +164,7 @@ public class Adventure
         //string combinedString = string.Join(",", jsonList.ToArray());
         //mapGenerator.saveMap(combinedString);
         mapGenerator.saveMapData(mapData);
+        mapGenerator.savePlayerData(player);
     }
 
     public void enterAdventureLoop()
@@ -188,7 +186,8 @@ public class Adventure
         {
             // 0. Populate Choices
             populateRoomChoices(currentRoom);
-            // 1. Draw Room
+            // 1. Draw Player Stats and Room
+
             currentRoom.draw();
 
             // 2. Show Player Options
@@ -223,7 +222,6 @@ public class Adventure
 
     void populateRoomChoices(Room room)
     {
-        Console.WriteLine("Populated!");
         availableChoices = choiceUtil.adventureChoices;
         // TODO: REMOVE INTERACT IF ROOM ISNT VILLAGE...
 

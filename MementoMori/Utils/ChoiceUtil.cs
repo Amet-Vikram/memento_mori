@@ -24,6 +24,9 @@
     public string sTalk = "Talk";
     public string sBuy = "Buy Stuff";
     public string sQuitToMenu = "Save and exit";
+    public string sNewGame = "Start New Game";
+    public string sResumeGame = "Resume Game";
+    public string sStats = "Achievements and Stats";
 
 
     // Available items during combat
@@ -39,6 +42,7 @@
     public List<string> contingencyChoices = [];
     public List<string> adventureChoices = [];
     public List<Directions> directionChoices = [];
+    public List<string> menuChoices = [];
 
 
 
@@ -48,5 +52,6 @@
         contingencyChoices.AddRange([sPunish, sUseItem]);
         adventureChoices.AddRange([sMove, sRest, sViewMap, sQuitToMenu]);
         directionChoices.AddRange(Enum.GetValues(typeof(Directions)).Cast<Directions>());
+        menuChoices.AddRange([sNewGame, sResumeGame, sStats]);
     }
 }

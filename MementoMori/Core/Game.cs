@@ -9,15 +9,13 @@ public class Game
 {
     ColorPal cp = new ColorPal();
 
-    // MONSTER
-    //Monster monster = new Monster("RADAHRR");
-
-    // PLAYER
-    Player player = new Player("Hero");
-
-    public void run()
+    public void run(bool isNewGame)
     {
-        //registerPlayer();
+        // PLAYER
+        Player? player;
+        GameIO gameIO = new GameIO();
+        // if the player wants to resume a saved game
+        MapData? mapData;
 
         // Adventure Loop
         //Room[,] savedMap = new Room[9, 9]; // Load Saved state here
@@ -26,21 +24,43 @@ public class Game
         //int gridSize = 9;
         //int playerPosition = 79;
 
-        MapGenerator mapGenerator = new MapGenerator();
-
-        // if the player wants to resume a saved game
-        MapData? data = mapGenerator.readMapRoomsFromSaveFile();
-
-        if(data == null)
+        if (isNewGame)
         {
-            cp.WriteLnRed("NO SAVES FOUND");
+            Console.WriteLine("Welcome to a wild adventure!!");
+            // Create Player 
+            player = gameIO.registerPlayer();
 
+            Console.WriteLine($"Here are initial your stats: {player.getPlayerStats()}");
             // Create a new Save file
-            data = mapGenerator.generateNewMapData();
+            mapData = gameIO.generateNewMapData();
+        }
+        else
+        {
+            // Load Saved Game
+            player = gameIO.readPlayerFromSaveFile();
+
+            if (player == null)
+            {
+                cp.WriteLnRed("NO PLAYER SAVE FOUND. CREATE NEW ONE.");
+
+                // Create a new Save file
+                player = gameIO.registerPlayer();
+
+            }
+            //Console.WriteLine($"Your stats: {player.getPlayerStats()}");
+
+            mapData = gameIO.readMapRoomsFromSaveFile();
+            if (mapData == null)
+            {
+                cp.WriteLnRed("NO SAVES FOUND. STARTING A FRESH MAP.");
+
+                // Create a new Save file
+                mapData = gameIO.generateNewMapData();
+            }
         }
 
-        Room[,] savedMap = mapGenerator.generateGridMap(data!);
-        Adventure adventure = new Adventure(loadedMap: savedMap, player: player, size: data!.Size, playerPosition: data!.PlayerPosition);
+        Room[,] savedMap = gameIO.generateGridMap(mapData!);
+        Adventure adventure = new Adventure(loadedMap: savedMap, player: player!, size: mapData!.Size, playerPosition: mapData!.PlayerPosition);
 
         //// Draw the Map with player Position
         //adventure.drawMap(4, 5);
@@ -61,26 +81,5 @@ public class Game
         // Combat Loop
         //Combat combat = new Combat(player, monster);
         //CombatResult result = combat.enterCombatLoop();
-    }
-
-    void registerPlayer()
-    {
-        Console.WriteLine("Welcome to a wild adventure!!");
-
-        Console.WriteLine("\nWhat's your character called?");
-        string? playerName = null;
-
-        while (playerName == null)
-        {
-            Console.Write("\nEnter name: ");
-            playerName = Console.ReadLine();
-            if (playerName == null)
-            {
-                Console.WriteLine("Invalid Name, try again.");
-            }
-        }
-        // PLAYER
-        player = new Player(playerName);
-        Console.WriteLine($"Here are initial your stats: {player.getPlayerStats()}");
     }
 }
