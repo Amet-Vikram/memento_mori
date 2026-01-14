@@ -1,5 +1,8 @@
 {
-  "Name": null,
-  "Health": 0,
-  "Attack": 0
+  "Name": "Hamlet The Trauma Survivor",
+  "HeldItems": {
+    "Green Essence": 1
+  },
+  "Health": 64,
+  "Attack": 11
 }

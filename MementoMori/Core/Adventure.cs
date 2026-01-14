@@ -187,7 +187,8 @@ public class Adventure
             // 0. Populate Choices
             populateRoomChoices(currentRoom);
             // 1. Draw Player Stats and Room
-
+            String playerStats = player.getPlayerStats();
+            cp.WriteLnBlue($"====================Your Stats===================={playerStats}\n================================================== \n");
             currentRoom.draw();
 
             // 2. Show Player Options
@@ -272,6 +273,14 @@ public class Adventure
         return null;
     }
 
+    String? lootEnemy(List<String?> monsterDrops)
+    {
+        if (monsterDrops.Count == 0) return null;
+
+        int randomIndex = rng.generateRNG(Min: 0, Max: monsterDrops.Count - 1);
+        return monsterDrops[randomIndex]!;
+    }
+
     void handlePlayerMove(ref Room currentRoom, ref bool isPlayerExploring)
     {
         
@@ -327,6 +336,7 @@ public class Adventure
         // Heal the player
         cp.AnimateTypedOut($"You feel energized. +{healAmount} HP.");
         player.addHealth(healAmount);
+        Console.Clear();
     }
 
     CombatResult resolveMonsterEncounter(Monster monster)
@@ -339,7 +349,22 @@ public class Adventure
         Console.Clear();
 
         Combat combat = new Combat(player, monster);
-        return combat.enterCombatLoop();
+        CombatResult result = combat.enterCombatLoop();
+
+        // Check if monster dropped anything.
+        Console.WriteLine("Looting...");
+        String? droppedLoot = lootEnemy(monster.MonsterDrops);
+        if (droppedLoot != null)
+        {
+            player.addToInventory(droppedLoot);
+            cp.WriteLnYellow($"{monster.Name} dropped {droppedLoot}.");
+            cp.WriteLnGray("...Press any key to continue");
+            Console.ReadKey();
+            // Clear Console to not avoid carrying any artefacts over
+            Console.Clear();
+        }
+
+        return result;
     }
 
     void populateMonsterListFromFile() 

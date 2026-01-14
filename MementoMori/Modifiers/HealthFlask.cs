@@ -17,7 +17,7 @@ public class HealthFlask : Items
         this.buffValue = buffValue;
     }
 
-    public override bool resolveDidConsume()
+    public override bool resolveUsage()
     {
         int rolledNumber = dice.rollDice();
 

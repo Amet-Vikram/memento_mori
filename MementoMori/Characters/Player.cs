@@ -20,11 +20,23 @@ public class Player : Entity
     {
         setHealth(rng.generateRNG(pHealthMax, pHealthMin));
         setAttack(rng.generateRNG(pAttackMax, pAttackMin));
-        this.Name = name + " " + resolvePlayerTitle();
+        Name = name + " " + resolvePlayerTitle();
+        HeldItems = [];
+        HasDagger = false;
+        HasShield = false;
     }
 
     [JsonInclude]
     public string Name { get; set; }
+
+    [JsonInclude]
+    public bool HasShield { get; set; }
+
+    [JsonInclude]
+    public bool HasDagger { get; set; }
+
+    [JsonInclude]
+    public Dictionary<String, int> HeldItems{ get; set; }
 
     public string getPlayerStats()
     {
@@ -54,6 +66,40 @@ public class Player : Entity
             return;
         }
         setHealth(getHealth() + health);
+    }
+
+    public void addToInventory(String itemName)
+    {
+        if (HeldItems.ContainsKey(itemName))
+        {
+            HeldItems[itemName] += 1;
+        }
+        else
+        {
+            HeldItems[itemName] = 1;
+        }
+    }
+
+    public bool removeFromInventory(string itemName, int quantity = 1)
+    {
+        if (!HeldItems.ContainsKey(itemName))
+        {
+            return false;
+        }
+
+        if (HeldItems[itemName] < quantity)
+        {
+            return false;
+        }
+
+        HeldItems[itemName] -= quantity;
+
+        if (HeldItems[itemName] == 0)
+        {
+            HeldItems.Remove(itemName);
+        }
+
+        return true;
     }
 
     string resolvePlayerTitle()

@@ -16,7 +16,7 @@
         this.buffValue = buffValue;
     }
 
-    public override bool resolveDidConsume()
+    public override bool resolveUsage()
     {
         int rolledNumber = dice.rollTwoDice();
 

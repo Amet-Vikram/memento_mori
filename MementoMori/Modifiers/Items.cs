@@ -1,4 +1,6 @@
 ﻿
+using System.Text.Json.Serialization;
+
 public enum ConsumableType 
 {
     HealthBuff,
@@ -18,5 +20,5 @@ public abstract class Items
     }
 
     // Condition to be met for this Item to be consumed.
-    public abstract bool resolveDidConsume();
+    public abstract bool resolveUsage();
 }

@@ -4,7 +4,8 @@
     "Attack": 4,
     "Name": "Giant Coconut Crab",
     "MonsterDrops": [
-      "Crab Shell",
+      "Green Essence",
+      null,
       null,
       null
     ],
@@ -15,8 +16,7 @@
     "Attack": 8,
     "Name": "Saltwater Crocodile",
     "MonsterDrops": [
-      "Crocodile Hide",
-      null,
+      "Green Essence",
       null,
       null
     ],
@@ -27,7 +27,9 @@
     "Attack": 6,
     "Name": "Wild Boar",
     "MonsterDrops": [
-      "Boar Hide",
+      "Green Essence",
+      "Green Essence",
+      null,
       null,
       null,
       null
@@ -39,7 +41,9 @@
     "Attack": 12,
     "Name": "King Cobra",
     "MonsterDrops": [
-      "Snake Skin",
+      "Green Essence",
+      null,
+      null,
       null
     ],
     "Id": 4
@@ -49,7 +53,9 @@
     "Attack": 6,
     "Name": "Baboon",
     "MonsterDrops": [
-      "Sharp Teeth",
+      "Green Essence",
+      "Green Essence",
+      "Red Essence",
       null,
       null,
       null,
@@ -62,7 +68,7 @@
     "Attack": 3,
     "Name": "Vampire Bat",
     "MonsterDrops": [
-      "Bat Wing",
+      "Red Essence",
       null,
       null
     ],
@@ -73,12 +79,9 @@
     "Attack": 6,
     "Name": "Giant Centipede",
     "MonsterDrops": [
-      "Poison Sac",
-      "Mandible",
-      "Mandible",
-      "Mandible",
-      null,
-      null,
+      "Green Essence",
+      "Red Essence",
+      "Green Essence",
       null,
       null
     ],
@@ -89,7 +92,8 @@
     "Attack": 9,
     "Name": "Bull Shark",
     "MonsterDrops": [
-      "Shark Meat",
+      "Red Essence",
+      "Red Essence",
       null,
       null,
       null,
@@ -102,10 +106,12 @@
     "Attack": 7,
     "Name": "Giant Pacific Octopus",
     "MonsterDrops": [
-      "Octopus Ink",
-      "Octopus Meat",
-      "Octopus Beak",
-      "Tentacle"
+      "Red Essence",
+      "Red Essence",
+      "Red Essence",
+      null,
+      null,
+      null
     ],
     "Id": 9
   },
@@ -114,10 +120,12 @@
     "Attack": 11,
     "Name": "Reticulated Python",
     "MonsterDrops": [
-      "Python Skin",
-      "Python Meat",
-      "Large Fang",
-      "Snake Vertebrae"
+      "Blue Essence",
+      null,
+      null,
+      null,
+      null,
+      null
     ],
     "Id": 10
   },
@@ -126,10 +134,9 @@
     "Attack": 14,
     "Name": "Komodo Dragon",
     "MonsterDrops": [
-      "Dragon Hide",
-      "Dragon Tooth",
-      "Toxic Saliva",
-      "Komodo Claw"
+      "Blue Essence",
+      null,
+      null
     ],
     "Id": 11
   },
@@ -138,10 +145,11 @@
     "Attack": 18,
     "Name": "Corrupted Guardian",
     "MonsterDrops": [
-      "Cursed Heart",
-      "Shadow Essence",
-      "Guardian's Armor Fragment",
-      "Ancient Seal Fragment"
+      "Blue Essence",
+      "Blue Essence",
+      "Yellow Essence",
+      null,
+      null
     ],
     "Id": 12
   },
@@ -150,10 +158,10 @@
     "Attack": 22,
     "Name": "Mother-of-Pearl Leviathan",
     "MonsterDrops": [
-      "Leviathan Scale",
-      "Serpent's Eye",
-      "Iridescent Pearl",
-      "Phosphorescent Fang"
+      "Blue Essence",
+      "Blue Essence",
+      "Yellow Essence",
+      null
     ],
     "Id": 13
   },

@@ -83,7 +83,7 @@ public class GameIO
         string jsonString = File.ReadAllText(saveMapDataPath).Trim();
 
         // Deserialize List of Rooms
-        MapData data = JsonSerializer.Deserialize<MapData>(jsonString, enumStringOptions);
+        MapData? data = JsonSerializer.Deserialize<MapData>(jsonString, enumStringOptions);
 
         if (data == null)
         {
@@ -102,14 +102,14 @@ public class GameIO
         }
 
         // Read the JSON file
-        string jsonString = File.ReadAllText(saveMapDataPath).Trim();
+        string jsonString = File.ReadAllText(savePlayerPath).Trim();
 
         // Deserialize List of Rooms
-        Player data = JsonSerializer.Deserialize<Player>(jsonString, enumStringOptions);
+        Player? data = JsonSerializer.Deserialize<Player>(jsonString, enumStringOptions);
 
         if (data == null)
         {
-            Console.WriteLine("Failed to load map data.");
+            Console.WriteLine("Failed to load player data.");
             return null;
         }
 
@@ -129,10 +129,10 @@ public class GameIO
             throw new Exception("Room list not found");
         }
 
-        foreach (Room room in roomList)
-        {
-            Console.WriteLine($"{room.Position}: {room.Monsters.Count}");
-        }
+        //foreach (Room room in roomList)
+        //{
+        //    Console.WriteLine($"{room.Position}: {room.Monsters.Count}");
+        //}
 
         // Initialize Map data with default values
         MapData data = new();

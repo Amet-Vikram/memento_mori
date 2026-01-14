@@ -9,19 +9,20 @@ namespace MementoMori
             Game game = new Game();
             // Set Encoding to enable emojis on cconsole
             Console.OutputEncoding = Encoding.UTF8;
-
-            // CONTENTS OF MENU : 
-            // 1. Start New Game
-            // 2. Resume Game (If it exixts)
-            // 3. Achievements and Stats (Will display recorded Stats..)
             Input input = new Input();
             ChoiceUtil choiceUtil = new ChoiceUtil();
             List<string> menuCoices = choiceUtil.menuChoices;
+
+
             // PRINT WELCOME SCREEN 
             input.printLogo();
             // Show Menu Options
             int playerChoiceIndex = input.showAndPickAnItem(choiceUtil.menuChoices, true);
 
+            // CONTENTS OF MENU : 
+            // 1. Start New Game
+            // 2. Resume Game (If it exixts)
+            // 3. Achievements and Stats (Will display recorded Stats..)
             if (menuCoices[playerChoiceIndex] == choiceUtil.sNewGame)
             {
                 // TODO: Warn player that saved game will be lost.
