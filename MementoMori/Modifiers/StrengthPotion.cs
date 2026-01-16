@@ -5,8 +5,8 @@
 
     RNGUtils dice = new RNGUtils();
     ColorPal cp = new ColorPal();
-    ConsumableType type = ConsumableType.AtkBuff;
-    public StrengthPotion(string name, string description, int rollTarget, int buffValue) : base(name, description)
+    public StrengthPotion(string name, int rollTarget, int buffValue) 
+        : base(name, description: $"Add {buffValue} damage if dice rolls {rollTarget}.", ConsumableType.AtkBuff)
     {
         if (rollTarget > (dice.getDiceMax() * 2))
         {
@@ -16,7 +16,7 @@
         this.buffValue = buffValue;
     }
 
-    public override bool resolveUsage()
+    public override bool isConsumed()
     {
         int rolledNumber = dice.rollTwoDice();
 

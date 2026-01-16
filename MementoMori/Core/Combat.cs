@@ -1,4 +1,5 @@
 ﻿
+using System;
 using System.Numerics;
 using System.Threading;
 
@@ -14,10 +15,10 @@ public enum CombatResult
     Won,
     Lost // Allow player to loose once, because of something he was given at the beginning of adventure
 }
-public class Combat 
+public class Combat
 {
     public Combat(Player player, Monster monster)
-    { 
+    {
         this.player = player;
         this.monster = monster;
     }
@@ -25,12 +26,12 @@ public class Combat
     Player player;
     Monster monster;
 
-    Input input = new Input(); 
+    Input input = new Input();
     ColorPal cp = new ColorPal();
     RNGUtils dice = new RNGUtils();
     ChoiceUtil choiceUtil = new ChoiceUtil();
 
-    GestureMatchResult resolveConflict() 
+    GestureMatchResult resolveConflict()
     {
         cp.WriteLnYellow("\n<=======================================>");
         cp.WriteLnYellow("Pick a gesture:");
@@ -45,11 +46,11 @@ public class Combat
         // Print Choices
         printGestureDecisions(pGestureChoice, mGestureChoice);
 
-        if (gestureChoices[pGestureChoice] == gestureChoices[mGestureChoice]) return  GestureMatchResult.Tie;
+        if (gestureChoices[pGestureChoice] == gestureChoices[mGestureChoice]) return GestureMatchResult.Tie;
 
         if (gestureChoices[pGestureChoice] == choiceUtil.sRock)
         {
-            if (gestureChoices[mGestureChoice] == choiceUtil.sPaper) return  GestureMatchResult.Lost;
+            if (gestureChoices[mGestureChoice] == choiceUtil.sPaper) return GestureMatchResult.Lost;
             return GestureMatchResult.Won;
         }
         else if (gestureChoices[pGestureChoice] == choiceUtil.sPaper)
@@ -71,7 +72,7 @@ public class Combat
         List<string> contingencyChoices = choiceUtil.contingencyChoices;
         cp.WriteLnYellow("You parried the attack.");
         cp.WriteLnWhite("Pick a contingency:");
-        int pContChoice = input.showAndPickAnItem(choiceUtil.contingencyChoices);
+        int pContChoice = input.showAndPickAnItemWithDescription(choiceUtil.contingencyChoices, choiceUtil.contingencyDescriptions);
 
         if (contingencyChoices[pContChoice] == choiceUtil.sPunish)
         {
@@ -80,16 +81,38 @@ public class Combat
             int diceRoll = dice.rollDice();
             if (diceRoll == 1 || diceRoll == 6)
             {
+                int atkPoints = player.getAttack();
                 monster.takeDamage(player.getAttack());
+                cp.WriteLnWhite($"\nYou Did {atkPoints} damage.");
             }
+            cp.WriteLnRed($"Failed.");
         }
         if (contingencyChoices[pContChoice] == choiceUtil.sUseItem)
         {
             // TODO: Implement the logic to buuff stats
+            List<string> options = choiceUtil.itemChoices.Select(o => o.Name).ToList();
+            List<string> descriptions = choiceUtil.itemChoices.Select(o => o.Description).ToList();
             // Show Items and run sequence
-            int pItemChoice = input.showAndPickAnItem(choiceUtil.itemChoices.Select(o => o.Name).ToList());
+            int pItemChoice = input.showAndPickAnItemWithDescription(options, descriptions);
+            Items pickedItem = choiceUtil.itemChoices[pItemChoice];
 
-            choiceUtil.itemChoices[pItemChoice].resolveUsage();
+            if (pickedItem.isConsumed())
+            {
+                if (pickedItem.Type == ConsumableType.HealthBuff)
+                {
+                    // grab the item from list as health potion
+                    HealthFlask flask = (HealthFlask)choiceUtil.itemChoices[pItemChoice];
+
+                    player.addHealth(flask.getBuffValue());
+                }
+                else if (pickedItem.Type == ConsumableType.AtkBuff)
+                {
+                    // grab the item from list as health potion
+                    StrengthPotion potion = (StrengthPotion)choiceUtil.itemChoices[pItemChoice];
+
+                    player.addDamage(potion.getBuffValue());
+                }
+            }
         }
     }
 
@@ -98,7 +121,7 @@ public class Combat
         //cp.WriteLnRed("\n\n     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
         cp.WriteGreen($"\n{choiceUtil.gestureChoices[pGestureIndex]} {Emoji.X} ");
         cp.PlayRollingSequence(color: null);
-        cp.WriteGreen($"{   choiceUtil.gestureChoices[mGestureIndex]}\n");
+        cp.WriteGreen($"{choiceUtil.gestureChoices[mGestureIndex]}\n");
         //cp.WriteLnRed("     ==\r\n     ||_________________________\r\nOOOOO||________________________/\r\n     ||\r\n     ==");
     }
 
@@ -108,16 +131,16 @@ public class Combat
         bool didWin = false;
         CombatResult combatResult = CombatResult.Lost;
         int noOfTurns = 0;
-        bool shieldUp = false;
+        bool shieldUp = player.HasShield;
         while (!didWin)
         {
             Console.Clear();
             // TODO: Implement a better way to show player and monster stats
             printStats(shieldUp);
             GestureMatchResult result = resolveConflict();
-            
 
-            if (player.HasShield) 
+
+            if (player.HasShield)
             {
                 if (noOfTurns % 4 == 0)
                 {
@@ -129,10 +152,19 @@ public class Combat
             {
                 case GestureMatchResult.Won:
                     int pAtkPoints = player.getAttack();
-                    monster.takeDamage(pAtkPoints);
-                    // Show on console
-                    cp.WriteLnWhite($"\nYou Did {pAtkPoints} damage.");
-                    //cp.WriteLnWhite($"Monster stats {monster.getMonsterStats()}\n");
+
+                    if (player.HasDagger)
+                    {
+                        // If Player has a dagger, register hits twice.
+                        monster.takeDamage(pAtkPoints * 2);
+                        cp.WriteLnWhite($"\nYou Did {pAtkPoints * 2} damage.");
+                    }
+                    else
+                    {
+                        monster.takeDamage(pAtkPoints);
+                        cp.WriteLnWhite($"\nYou Did {pAtkPoints} damage.");
+                    }
+
                     break;
                 case GestureMatchResult.Lost:
 
@@ -141,7 +173,7 @@ public class Combat
                         cp.WriteLnWhite($"Gaurded");
                         shieldUp = false;
                     }
-                    else 
+                    else
                     {
                         int mAtkPoints = monster.getAttack();
                         player.takeDamage(mAtkPoints);
@@ -154,10 +186,6 @@ public class Combat
                     resolveParry();
                     break;
             }
-
-            //cp.WriteLnWhite($"\nYour stats: \t{player.getPlayerStats()}\n");
-            //cp.WriteLnWhite($"Monster stats: \t{monster.getMonsterStats()}\n");
-
 
 
             // Player Lost the combat;
@@ -185,10 +213,11 @@ public class Combat
     void printStats(bool showShield)
     {
         string shield = showShield ? Emoji.Blue_Heart : "";
+        string dagger = player.HasDagger ? Emoji.Knife : "";
         cp.WriteLnBlue("========================================Stats========================================");
         Console.WriteLine("{0,-8} | {1,-30} | {2,-30}|", "", player.Name, monster.Name);
         Console.WriteLine("{0,-8} | {1,-30} | {2,-30}|", "Health", player.Health + shield, monster.Health);
-        Console.WriteLine("{0,-8} | {1,-30} | {2,-30}|", "Attack", player.Attack, monster.Attack);
+        Console.WriteLine("{0,-8} | {1,-30} | {2,-30}|", "Attack", player.Attack + dagger, monster.Attack);
 
         //cp.WriteLnBlue($"\t{player.Name}\t{monster.Name}");
         //cp.WriteLnBlue($"Health:\t{player.Health + shield}\t{monster.Health}");

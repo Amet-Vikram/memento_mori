@@ -107,9 +107,7 @@ public class Adventure
             }
         }
 
-        cp.WriteLnWhite("\n ... Press any key to go back");
-        Console.ReadKey();
-        Console.Clear();
+        waitForPlayerToProceed();
     }
 
     void renderCellState(RoomType state)
@@ -174,7 +172,7 @@ public class Adventure
         Room currentRoom = map[playerX, playerY];
         // Start Adventure Loop
         // Adventrure loop ends when: 1. Player dies 2. Reaches Map end (defeating the boss)
-        
+
 
         // 5. Interact (derived from the room) (PENDING)
         // 5.1 Talk (if there is a traveller around to exchange info) (PENDING)
@@ -283,7 +281,7 @@ public class Adventure
 
     void handlePlayerMove(ref Room currentRoom, ref bool isPlayerExploring)
     {
-        
+
         List<string> exits = currentRoom.RoomExits.ConvertAll(f => f.ToString()); ;
         int playerDirectionIndex = input.showAndPickAnItem(exits);
 
@@ -309,12 +307,10 @@ public class Adventure
 
         // update the player position
         playerPosition = currentRoom.Position;
-        cp.WriteGray("Press any key to continue journey...");
-        Console.ReadKey();
-        Console.Clear();
+        waitForPlayerToProceed();
     }
 
-    void handlePlayerRest(ref Room currentRoom, ref bool isPlayerExploring) 
+    void handlePlayerRest(ref Room currentRoom, ref bool isPlayerExploring)
     {
         int healAmount = 8;
         Monster? encounteredEnemy = enemyEncounter(currentRoom.Monsters);
@@ -336,38 +332,37 @@ public class Adventure
         // Heal the player
         cp.AnimateTypedOut($"You feel energized. +{healAmount} HP.");
         player.addHealth(healAmount);
-        Console.Clear();
+        waitForPlayerToProceed();
     }
 
     CombatResult resolveMonsterEncounter(Monster monster)
     {
         cp.AnimateTypedOut($"A {monster.Name} attacks you.");
         cp.WriteLnRed($"\nFIGHT {monster.Name}\n");
-        cp.WriteLnGray("...Press any key to continue");
-        Console.ReadKey();
-        // Clear Console to not avoid carrying any artefacts over
-        Console.Clear();
+        waitForPlayerToProceed();
 
         Combat combat = new Combat(player, monster);
         CombatResult result = combat.enterCombatLoop();
 
         // Check if monster dropped anything.
-        Console.WriteLine("Looting...");
+        cp.WriteLnGray("Looting");
+        cp.PlayRollingSequence(null);
         String? droppedLoot = lootEnemy(monster.MonsterDrops);
         if (droppedLoot != null)
         {
             player.addToInventory(droppedLoot);
             cp.WriteLnYellow($"{monster.Name} dropped {droppedLoot}.");
-            cp.WriteLnGray("...Press any key to continue");
-            Console.ReadKey();
-            // Clear Console to not avoid carrying any artefacts over
-            Console.Clear();
         }
+        else
+        {
+            cp.WriteLnYellow($"Found nothing.");
+        }
+        waitForPlayerToProceed();
 
         return result;
     }
 
-    void populateMonsterListFromFile() 
+    void populateMonsterListFromFile()
     {
 
         // Read the JSON file
@@ -377,7 +372,15 @@ public class Adventure
         List<Monster> data = JsonSerializer.Deserialize<List<Monster>>(jsonString) ?? throw new Exception("Failed to load monsters.");
         monsterList = data;
     }
-    
+
+    void waitForPlayerToProceed()
+    {
+        cp.WriteLnGray("\n...Press any key to continue");
+        Console.ReadKey();
+        // Clear Console to not avoid carrying any artefacts over
+        Console.Clear();
+    }
+
 
 
     int calculatePlayerY(int position) => position % GridSize;

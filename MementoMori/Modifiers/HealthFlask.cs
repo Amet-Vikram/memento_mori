@@ -5,9 +5,9 @@ public class HealthFlask : Items
     int buffValue;
     RNGUtils dice = new RNGUtils();
     ColorPal cp = new ColorPal();
-    ConsumableType type = ConsumableType.HealthBuff;
 
-    public HealthFlask(string name, string description, int rollTarget, int buffValue) : base(name, description)
+    public HealthFlask(string name, int rollTarget, int buffValue) 
+        : base(name, description: $"Heal {buffValue} if dice rolls larger than {rollTarget}", ConsumableType.HealthBuff)
     {
         if (rollTarget > dice.getDiceMax())
         {
@@ -17,7 +17,7 @@ public class HealthFlask : Items
         this.buffValue = buffValue;
     }
 
-    public override bool resolveUsage()
+    public override bool isConsumed()
     {
         int rolledNumber = dice.rollDice();
 

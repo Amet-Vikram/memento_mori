@@ -1,8 +1,10 @@
 {
   "Name": "Hamlet The Trauma Survivor",
+  "HasShield": true,
+  "HasDagger": true,
   "HeldItems": {
     "Green Essence": 1
   },
-  "Health": 64,
+  "Health": 72,
   "Attack": 11
 }
